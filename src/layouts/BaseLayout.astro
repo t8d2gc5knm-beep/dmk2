@@ -1,0 +1,171 @@
+---
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import BgAtmosphere from '../components/BgAtmosphere.astro';
+import IntroOverlay from '../components/IntroOverlay.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Seo from '../components/seo/Seo.astro';
+import StructuredData from '../components/seo/StructuredData.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** JSON-LD objects specifici della pagina (Service, FAQPage, ecc.) */
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const {
+  title,
+  description = 'DMK2 progetta e installa impianti fotovoltaici, pompe di calore e climatizzazione ad alta efficienza in Lombardia, Piemonte e Liguria. SENEC Alliance Partner, Made in Germany.',
+  jsonLd = [],
+  noindex = false,
+} = Astro.props;
+
+// TODO: incollare il Container ID reale di Google Tag Manager (es. "GTM-XXXXXXX").
+// Lasciare vuoto disattiva lo script (nessun contenuto inventato).
+const GTM_ID = '';
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Intro: decide se mostrarla PRIMA del render (una volta per sessione, no reduced-motion) -->
+    <script is:inline>
+      (function () {
+        try {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!reduce && !sessionStorage.getItem('dmk2-intro')) {
+            sessionStorage.setItem('dmk2-intro', '1');
+            document.documentElement.classList.add('intro-play', 'intro-lock');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <Seo title={title} description={description} noindex={noindex} />
+    <StructuredData />
+    {jsonLd.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
+    {GTM_ID && (
+      <script type="text/partytown" set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`} />
+    )}
+  </head>
+  <body class="min-h-screen bg-black text-white overflow-x-hidden selection:bg-[color:var(--color-primary)]">
+    {GTM_ID && (
+      <noscript>
+        <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden"></iframe>
+      </noscript>
+    )}
+    <IntroOverlay />
+    <BgAtmosphere />
+    <div class="gradient-blur"></div>
+    <Navbar />
+    <main class="relative z-10">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import Lenis from 'lenis';
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduce) {
+        const lenis = new Lenis();
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Reveal singolo. clearProps rimuove le trasformazioni inline lasciate
+        // da GSAP a fine animazione, così gli effetti :hover CSS restano attivi.
+        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+          gsap.from(el, {
+            opacity: 0,
+            y: 24,
+            duration: 0.6,
+            ease: 'power2.out',
+            clearProps: 'transform,translate,rotate,scale',
+            scrollTrigger: { trigger: el, start: 'top 85%' },
+          });
+        });
+
+        // Reveal a cascata: anima i figli diretti in sequenza
+        gsap.utils.toArray<HTMLElement>('[data-reveal-stagger]').forEach((group) => {
+          const items = Array.from(group.children) as HTMLElement[];
+          gsap.from(items, {
+            opacity: 0,
+            y: 30,
+            duration: 0.6,
+            ease: 'power3.out',
+            stagger: 0.09,
+            clearProps: 'transform,translate,rotate,scale',
+            scrollTrigger: { trigger: group, start: 'top 82%' },
+          });
+        });
+
+        // Count-up numeri (come nella landing): [data-count] con data-to,
+        // data-low (range), data-prefix, data-suffix. Il valore finale resta
+        // nell'HTML come fallback (reduced-motion / no-JS).
+        const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+        gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
+          const to = parseFloat(el.dataset.to || '0');
+          const low = el.dataset.low ? parseFloat(el.dataset.low) : null;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 85%',
+            once: true,
+            onEnter() {
+              const dur = 1600;
+              let startTs: number | undefined;
+              function frame(ts: number) {
+                if (startTs === undefined) startTs = ts;
+                const p = Math.min((ts - startTs) / dur, 1);
+                const e = easeOutCubic(p);
+                const hi = Math.round(to * e);
+                el.textContent =
+                  prefix + (low != null ? `${Math.round(low * e)}–${hi}` : `${hi}`) + suffix;
+                if (p < 1) requestAnimationFrame(frame);
+              }
+              requestAnimationFrame(frame);
+            },
+          });
+        });
+
+        // Parallax: movimento verticale morbido legato allo scroll
+        gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+          const amt = parseFloat(el.dataset.parallax || '') || 12;
+          gsap.fromTo(
+            el,
+            { yPercent: -amt / 2 },
+            {
+              yPercent: amt / 2,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: el.parentElement || el,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.5,
+              },
+            },
+          );
+        });
+      }
+    </script>
+  </body>
+</html>

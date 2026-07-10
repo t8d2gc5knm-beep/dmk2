@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Prose from '../components/ui/Prose.astro';
+import Faq from '../components/sections/Faq.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { service, faqPage } from '../lib/jsonld';
+
+const url = 'https://www.dmk2.it/comunita-energetica';
+const description = 'Comunità Energetica Rinnovabile (CER) Radici Rinnovabili, gestita da SENEC Italia e Northern Power Systems: condividi energia rinnovabile, accedi agli incentivi GSE e al contributo PNRR 40%. DMK2 ti segue nella costituzione.';
+
+const faqs = [
+  { q: "Cos'è Radici Rinnovabili?", a: "È una Comunità Energetica Rinnovabile (CER) attiva su tutto il territorio nazionale, costituita come associazione riconosciuta e gestita da SENEC Italia S.r.l. e Northern Power Systems S.r.l. La CER prevede una distribuzione di incentivi su base territoriale tenendo conto delle cabine primarie di riferimento di ciascuna configurazione." },
+  { q: "Qual è l'obiettivo di una CER?", a: "Favorire la partecipazione volontaria degli Associati allo sviluppo sostenibile del sistema energetico nazionale, agevolando la transizione energetica e cogliendo i benefici ambientali ed economici connessi." },
+  { q: 'Chi può partecipare?', a: "Una CER aggrega produttori e consumatori. Puoi partecipare come: produttore di energia rinnovabile (realizzi un impianto FER); autoconsumatore/prosumer (possiedi un impianto e condividi l'energia in eccesso); consumatore (non possiedi impianti ma hai un'utenza i cui consumi possono essere coperti dall'energia prodotta dagli altri membri)." },
+  { q: 'Chi NON può partecipare come membro?', a: 'Le grandi aziende (né come consumatori né come produttori) e le aziende la cui attività principale è la vendita di energia elettrica (codici ATECO 35.11.00 e 35.14.00). Le grandi aziende possono però mettere a disposizione i propri impianti come "soggetto terzo" dietro un canone.' },
+  { q: 'Quali impianti non possono partecipare?', a: 'Gli impianti FER superiori a 1 MW, quelli realizzati prima del 14 marzo 2024 e gli impianti che hanno usufruito di altri incentivi (ad es. superbonus 110%).' },
+  { q: 'Quali vantaggi ho come consumatore?', a: "I consumatori percepiscono il 37% dell'incentivo basato sulla quota di energia scambiata, senza costi di partecipazione, attivazione o altre spese a carico." },
+  { q: 'Quanto costa partecipare alla CER?', a: 'Solo per i membri che usufruiscono (o hanno usufruito) di un contributo in conto capitale (ad esempio fondi PNRR) è prevista una quota di associazione annua proporzionale alla potenza dell\'impianto.' },
+  { q: "Come funziona il contributo PNRR 40%?", a: "L'erogazione del contributo PNRR 40% a fondo perduto avviene direttamente a chi ha sostenuto l'investimento, solo a consuntivo della rendicontazione di tutti i pagamenti. I tempi di erogazione da parte del GSE possono richiedere diversi mesi. Il contributo non è cumulabile con detrazioni fiscali ad aliquote ordinarie (es. bonus ristrutturazioni)." },
+  { q: 'Come vengono erogati gli incentivi?', a: "Passati 6 mesi dall'entrata in funzione degli impianti, il GSE eroga su base mensile il contributo dovuto per ciascuna configurazione alla CER. Semestralmente l'associazione ricalcola la distribuzione tra i Soci e provvede alla distribuzione a mezzo bonifico." },
+  { q: 'Come ci si associa?', a: "La partecipazione è aperta e su base volontaria. È possibile inviare una manifestazione d'interesse non vincolante; è in fase di attivazione un portale dedicato per la gestione delle richieste, la simulazione delle configurazioni e la rendicontazione degli incentivi." },
+];
+
+const jsonLd = [
+  service({ name: 'Comunità Energetica Rinnovabile (CER)', description, serviceType: 'Costituzione e gestione CER', url }),
+  faqPage(faqs),
+];
+---
+<BaseLayout title="Comunità Energetica Rinnovabile (CER) — Radici Rinnovabili | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="CER"
+    title="Comunità energetiche rinnovabili"
+    subtitle="Con Radici Rinnovabili condividi l'energia prodotta da fonti rinnovabili, accedi agli incentivi del GSE e al contributo PNRR del 40%. DMK2 ti accompagna nella costituzione e nella gestione."
+  />
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Cos'è una Comunità Energetica Rinnovabile</h2>
+      <p>Una CER è un insieme di cittadini, piccole e medie imprese, enti territoriali e autorità locali che condividono l'energia elettrica rinnovabile prodotta da impianti nella disponibilità di uno o più soggetti associati. L'energia può essere condivisa tra i diversi soggetti produttori e consumatori, localizzati all'interno di un medesimo perimetro geografico, grazie alla rete nazionale di distribuzione che rende possibile la condivisione virtuale di tale energia.</p>
+      <p>L'obiettivo principale è fornire benefici ambientali, economici e sociali ai membri e alle aree locali, attraverso l'autoconsumo di energia rinnovabile, contribuendo alla riduzione delle emissioni di gas serra e all'indipendenza energetica del Paese.</p>
+
+      <h3>Radici Rinnovabili, la CER di SENEC e Northern Power</h3>
+      <p>Radici Rinnovabili è una CER nazionale che opera in tutta Italia come unica entità giuridica e fiscale. La contabilizzazione dell'energia scambiata e dei relativi incentivi avviene per "configurazioni" sottese alla medesima cabina primaria, che agiscono in modo indipendente tra loro. Northern Power è stata incaricata come soggetto gestore esterno, con le competenze tecniche per gestire tutti gli aspetti verso il GSE e il calcolo della distribuzione degli incentivi.</p>
+
+      <h3>Il vincolo della cabina primaria</h3>
+      <p>Tutti i consumatori e i produttori devono essere ubicati nell'area geografica i cui punti di connessione alla rete (POD) sono sottesi alla medesima cabina elettrica primaria. Sul sito del GSE è disponibile la mappa interattiva delle cabine primarie per verificare l'area di appartenenza di un indirizzo.</p>
+    </Prose>
+  </section>
+
+  <Faq title="Domande frequenti sulle CER" items={faqs} />
+  <ContattiCta />
+</BaseLayout>

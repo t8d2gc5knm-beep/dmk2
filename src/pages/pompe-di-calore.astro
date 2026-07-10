@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ConfiguratorePdc from '../components/forms/ConfiguratorePdc.astro';
+import Faq from '../components/sections/Faq.astro';
+import MediaBanner from '../components/ui/MediaBanner.astro';
+import Prose from '../components/ui/Prose.astro';
+import { Icon } from 'astro-icon/components';
+import { service, faqPage } from '../lib/jsonld';
+import tecnicoImg from '../assets/photos/pompa-di-calore.jpeg';
+
+const url = 'https://www.dmk2.it/pompe-di-calore';
+const description = 'Pompe di calore ad alta efficienza per riscaldamento, raffrescamento e acqua calda. Progettazione e dimensionamento a cura dei termotecnici DMK2 in Lombardia, Piemonte e Liguria.';
+
+const benefici = [
+  { icon: 'lucide:thermometer-sun', t: 'Riscalda e raffresca', d: "Un solo impianto per l'inverno e l'estate, più la produzione di acqua calda sanitaria." },
+  { icon: 'lucide:leaf', t: 'Alta efficienza', d: 'Sfrutta energia rinnovabile aerotermica: rende più energia termica di quella elettrica che consuma.' },
+  { icon: 'lucide:plug-zap', t: 'Perfetta col fotovoltaico', d: "Abbinata a un impianto fotovoltaico e all'accumulo, il costo di esercizio si riduce ulteriormente." },
+  { icon: 'lucide:ruler', t: 'Dimensionata su misura', d: 'Nessun modello standard: potenza e terminali scelti dai nostri termotecnici sopralluogo alla mano.' },
+];
+
+const faqs = [
+  { q: 'Quali pompe di calore fornisce, installa e assiste DMK2?', a: 'Forniamo soluzioni su misura basate su una ricerca approfondita delle esigenze e delle specifiche della casa del cliente. I prodotti — tra cui l\'ampia gamma Viessmann — sono selezionati per garantire efficienza, durata e prestazioni ottimali nel tempo, per offrire il miglior ritorno sull\'investimento.' },
+  { q: 'Come vengono pianificate le installazioni?', a: 'Il processo parte da un sopralluogo approfondito per valutare le specificità del sito e le esigenze del cliente. Su queste basi creiamo un preventivo dettagliato e trasparente, senza sorprese. I termotecnici effettuano una verifica di fattibilità e, a fine lavori, il supervisore verifica che tutto sia stato eseguito correttamente e rilascia i documenti e il certificato di qualità.' },
+  { q: 'Perché affidarsi a DMK2 piuttosto che ad altri?', a: 'Offriamo un servizio completo dalla A alla Z, con soli prodotti di alta qualità e installazioni eseguite da termotecnici specializzati secondo procedure precise. Il customer care interno garantisce assistenza rapida, con una conoscenza approfondita della situazione di ogni cliente.' },
+  { q: 'Vi occupate anche delle pratiche burocratiche?', a: 'Sì: ci occupiamo di tutte le pratiche burocratiche e amministrative necessarie per installare sia le pompe di calore sia gli impianti fotovoltaici, compresi eventuali permessi e autorizzazioni.' },
+  { q: 'È disponibile la manutenzione?', a: 'Sì: offriamo un\'ampia gamma di servizi di manutenzione perché il sistema continui a funzionare in modo ottimale nel tempo. I nostri ingegneri termotecnici eseguono ispezioni periodiche e tutti gli interventi necessari.' },
+  { q: 'La pompa di calore funziona anche con i radiatori esistenti?', a: 'Può essere impiegata in nuove costruzioni e riqualificazioni, e abbinata a impianti solari o di riscaldamento a gasolio o gas già esistenti. Il rendimento migliore si ottiene con terminali a bassa temperatura: in sopralluogo valutiamo il tuo impianto e la soluzione più adatta.' },
+];
+
+const jsonLd = [
+  service({ name: 'Installazione pompe di calore', description, serviceType: 'Pompa di calore', url }),
+  faqPage(faqs),
+];
+---
+<BaseLayout
+  title="Pompe di Calore ad Alta Efficienza | DMK2"
+  description={description}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="Riscaldamento & climatizzazione"
+    title="Pompe di calore, dimensionate da chi le installa"
+    subtitle="Riscaldamento, raffrescamento e acqua calda in un unico impianto. Progettate, installate e seguite dai termotecnici DMK2."
+  />
+
+  <MediaBanner src={tecnicoImg} alt="Unità esterna di una pompa di calore installata da DMK2" caption="Pompa di calore installata dai nostri termotecnici" eager />
+
+  <!-- Benefici -->
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-stagger>
+      {benefici.map((b) => (
+        <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 flex gap-4">
+          <span class="shrink-0 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 h-fit" style="color: var(--color-primary);"><Icon name={b.icon} class="w-5 h-5" /></span>
+          <div>
+            <h2 class="text-lg font-semibold font-display text-white mb-1">{b.t}</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">{b.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Intro reale -->
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>La pompa di calore, il generatore più efficiente disponibile</h2>
+      <p>Installare una pompa di calore per il riscaldamento invernale e per la produzione di acqua calda o fredda nei mesi più caldi è una scelta che raccoglie sempre più i favori dei consumatori attenti al risparmio e all'efficienza dell'impianto di casa. La pompa di calore è il generatore di calore più efficiente oggi disponibile e per il suo funzionamento sfrutta energia termica rinnovabile presente in natura.</p>
+      <p>L'ampia gamma di pompe di calore Viessmann permette di coprire e soddisfare le diverse esigenze in termini di fabbisogno termico. Queste soluzioni possono essere impiegate in nuove costruzioni e in riqualificazioni, e possono essere abbinate a impianti solari o di riscaldamento a gasolio o gas già esistenti. DMK2 ha una gamma di prodotti per ogni esigenza: ristrutturare, costruire da zero o semplicemente sostituire la tua caldaia.</p>
+      <h3>Per il corretto dimensionamento ci vuole un termotecnico esperto</h3>
+      <p>Fornisci le informazioni necessarie ai nostri ingegneri termotecnici per calcolare la corretta dimensione della tua nuova pompa di calore. Con il configuratore qui sotto riceverai un preventivo con una relazione tecnica dettagliata, redatta dai nostri Ingegneri Termotecnici.</p>
+    </Prose>
+  </section>
+
+  <!-- Configuratore -->
+  <section class="pb-16 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10" data-reveal>
+        <p class="text-xs font-bold uppercase tracking-widest mb-4" style="color: var(--color-primary);">Configuratore</p>
+        <h2 class="text-3xl md:text-4xl font-semibold font-display tracking-tight mb-3">Configura la tua pompa di calore</h2>
+        <p class="text-zinc-400">Rispondi a 4 domande: prepariamo una proposta su misura, senza impegno.</p>
+      </div>
+      <ConfiguratorePdc />
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+</BaseLayout>

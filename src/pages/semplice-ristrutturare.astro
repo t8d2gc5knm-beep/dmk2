@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Prose from '../components/ui/Prose.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { Icon } from 'astro-icon/components';
+import { service } from '../lib/jsonld';
+
+const url = 'https://www.dmk2.it/semplice-ristrutturare';
+const description = 'General Contractor ed edilizia privata: un unico interlocutore che coordina progettazione, imprese e artigiani per una ristrutturazione chiavi in mano, a regola d\'arte, con trasparenza dei prezzi e tempi certi.';
+
+const vantaggi = [
+  { icon: 'lucide:user-round-check', t: 'Un unico interlocutore', d: 'Una guida competente in progettazione ed esecuzione che coordina tutti gli aspetti del processo edilizio.' },
+  { icon: 'lucide:clipboard-check', t: 'Direttore lavori', d: 'Il tecnico DMK controlla l\'operato di imprese e artigiani, monitorando costantemente il cantiere.' },
+  { icon: 'lucide:receipt-text', t: 'Prezzi trasparenti', d: 'Trasparenza dei prezzi e tempi certi di consegna chiavi in mano.' },
+  { icon: 'lucide:landmark', t: 'Anche le risorse finanziarie', d: 'Se richiesto, i tecnici DMK possono occuparsi anche del reperimento delle risorse finanziarie per le opere.' },
+];
+
+const jsonLd = [service({ name: 'General Contractor e ristrutturazioni chiavi in mano', description, serviceType: 'General Contractor', url })];
+---
+<BaseLayout title="Semplice Ristrutturare — General Contractor chiavi in mano | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Ristrutturazione"
+    title="Ristrutturare, semplice"
+    subtitle="Sia per le grandi opere sia per l'edilizia privata, il General Contractor è la figura determinante per il successo di una ristrutturazione: un unico interlocutore che coordina tutto."
+  />
+
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-stagger>
+      {vantaggi.map((v) => (
+        <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 flex gap-4">
+          <span class="shrink-0 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 h-fit" style="color: var(--color-primary);"><Icon name={v.icon} class="w-5 h-5" /></span>
+          <div>
+            <h2 class="text-lg font-semibold font-display text-white mb-1">{v.t}</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">{v.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>General Contractor: ecco come funziona e perché funziona</h2>
+      <p>Il ruolo di General Contractor — in italiano "Contraente Generale" o "Capocommessa" — può essere svolto da una persona fisica o da una società incaricata dal committente per ottimizzare tutte le fasi dell'opera. Deve coordinare con perizia tutti i lavori e le imprese chiamate a intervenire: dai tecnici per la progettazione, ai tecnici per le autorizzazioni, fino ai singoli artigiani che realizzano le opere di finitura.</p>
+      <p>La missione del General Contractor è ottimizzare tempi e costi, permettendo al committente di ottenere un lavoro perfetto, eseguito a regola d'arte, alle migliori condizioni economiche.</p>
+
+      <h3>Perché è determinante</h3>
+      <p>Chi ha già provato a ristrutturare anche solo un semplice bagno conosce le problematiche che possono sorgere: senza un'unica impresa ci si trova di fronte a geometra, muratore, cartongessista, idraulico, caldaista, elettricista, falegname, piastrellista e fornitori di materiali — tutti professionisti seri, ma senza una visione d'insieme, con il rischio di non riuscire ad attribuire ad alcuno la responsabilità di ritardi o lavori eseguiti male.</p>
+      <p>Group Home DMK mette a disposizione un incaricato di fiducia che, dopo aver analizzato le tue esigenze, propone una soluzione ad hoc basata su gusti e aspettative specifiche, e prende in carico la ristrutturazione nella sua totalità: dalla direzione lavori all'espletamento di tutte le pratiche amministrative e burocratiche, monitorando costantemente il cantiere.</p>
+      <p>Il rapporto di fiducia tra cliente e studio tecnico è l'aspetto principale che differenzia il nostro Servizio Chiavi in Mano. La nostra mission è realizzare un progetto perfetto, su misura, cucito addosso al cliente, tenendo conto delle esigenze stilistiche e tecniche: la concretizzazione di un investimento proficuo.</p>
+    </Prose>
+  </section>
+
+  <ContattiCta />
+</BaseLayout>

@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Canonicalizzazione home (v1): /home -> /
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+
+# Consolidamento infissi — decommentare quando /infissi esiste
+# [[redirects]]
+#   from = "/serramenti-su-misura"
+#   to = "/infissi"
+#   status = 301

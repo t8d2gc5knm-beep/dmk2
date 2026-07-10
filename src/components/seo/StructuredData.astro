@@ -1,0 +1,16 @@
+---
+import { SITE } from '../../lib/site';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE.legalName,
+  image: 'https://www.dmk2.it/favicon.svg',
+  telephone: '+390382172987',
+  email: SITE.email,
+  vatID: SITE.vat,
+  areaServed: SITE.areas,
+  address: SITE.addresses.map((a) => ({ '@type': 'PostalAddress', streetAddress: a })),
+  url: 'https://www.dmk2.it',
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(jsonld)} />

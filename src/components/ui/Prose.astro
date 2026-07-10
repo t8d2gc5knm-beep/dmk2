@@ -1,0 +1,52 @@
+---
+// Contenitore tipografico per testo lungo migrato dal vecchio sito.
+// Stile scuro coerente col resto: titoli display, testo zinc, accenti gialli.
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+---
+<div
+  class:list={[
+    'prose-dmk max-w-3xl mx-auto text-zinc-300 leading-relaxed space-y-5',
+    cls,
+  ]}
+>
+  <slot />
+</div>
+
+<style is:global>
+  .prose-dmk h2 {
+    font-family: var(--font-display);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-top: 2.5rem;
+  }
+  .prose-dmk h3 {
+    font-family: var(--font-display);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .prose-dmk p { color: #d4d4d8; }
+  .prose-dmk strong { color: #fff; }
+  .prose-dmk a { color: var(--color-primary); text-decoration: underline; }
+  .prose-dmk ul { list-style: none; padding-left: 0; }
+  .prose-dmk ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .prose-dmk ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-primary);
+  }
+</style>

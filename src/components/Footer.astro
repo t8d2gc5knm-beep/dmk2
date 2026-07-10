@@ -1,0 +1,90 @@
+---
+import { SITE } from '../lib/site';
+import Logo from './ui/Logo.astro';
+---
+<footer class="bg-black border-t border-zinc-900 pt-20 pb-10 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 mb-20 relative z-10">
+    <div class="col-span-2 md:col-span-1">
+      <div class="mb-6">
+        <Logo size="lg" tagline />
+      </div>
+      <p class="text-zinc-500 max-w-xs leading-relaxed">Tecnologie Energetiche Avanzate. Impianti fotovoltaici, pompe di calore e climatizzazione in Lombardia, Piemonte e Liguria.</p>
+      <div class="mt-6 space-y-1 text-sm text-zinc-500">
+        {SITE.addresses.map((a) => <p>{a}</p>)}
+      </div>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest mb-6" style="color: var(--color-primary);">Impianti</h4>
+      <ul class="space-y-4 text-zinc-400 text-sm">
+        <li><a href="/azzerabollette" class="hover:text-white transition-colors">Fotovoltaico + accumulo</a></li>
+        <li><a href="/fotovoltaico-aziendale" class="hover:text-white transition-colors">Fotovoltaico aziendale</a></li>
+        <li><a href="/pompe-di-calore" class="hover:text-white transition-colors">Pompe di calore</a></li>
+        <li><a href="/infissi" class="hover:text-white transition-colors">Infissi a taglio termico</a></li>
+        <li><a href="/agri-solare" class="hover:text-white transition-colors">Agri-solare</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest mb-6" style="color: var(--color-primary);">Incentivi &amp; CER</h4>
+      <ul class="space-y-4 text-zinc-400 text-sm">
+        <li><a href="/incentivi" class="hover:text-white transition-colors">Incentivi e detrazioni</a></li>
+        <li><a href="/conto-termico-3-0" class="hover:text-white transition-colors">Conto Termico 3.0</a></li>
+        <li><a href="/comunita-energetica" class="hover:text-white transition-colors">Comunità energetica</a></li>
+        <li><a href="/autoconsumo-collettivo" class="hover:text-white transition-colors">Autoconsumo collettivo</a></li>
+        <li><a href="/norma-condominio" class="hover:text-white transition-colors">Norma condominio</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest mb-6" style="color: var(--color-primary);">Azienda</h4>
+      <ul class="space-y-4 text-zinc-400 text-sm">
+        <li><a href="/metodo" class="hover:text-white transition-colors">Il metodo</a></li>
+        <li><a href="/semplice-ristrutturare" class="hover:text-white transition-colors">Ristrutturazione</a></li>
+        <li><a href="/contatti" class="hover:text-white transition-colors">Contatti</a></li>
+        <li><a href={`mailto:${SITE.email}`} class="hover:text-white transition-colors">{SITE.email}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mappa sedi -->
+  <div class="max-w-7xl mx-auto px-6 mb-16 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      {SITE.addresses.map((a, i) => (
+        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4">
+          <span class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs font-bold" style="background: var(--color-primary); color: var(--color-ink);">{i + 1}</span>
+          <p class="text-sm text-zinc-400 leading-snug">{a}</p>
+        </div>
+      ))}
+    </div>
+    <div class="relative rounded-2xl overflow-hidden border border-white/10">
+      <iframe
+        title="Mappa delle sedi DMK2"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=8.45%2C44.80%2C9.45%2C45.28&layer=mapnik&marker=45.1847%2C9.1582"
+        class="w-full h-64 md:h-80 block"
+        style="filter: invert(0.92) hue-rotate(190deg) saturate(1.15) brightness(0.9) contrast(0.92);"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+      <!-- velo tono brand per uniformare alla palette -->
+      <div class="absolute inset-0 pointer-events-none mix-blend-overlay" style="background: radial-gradient(circle at 65% 55%, rgba(14,99,230,0.22), transparent 60%);"></div>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Via+F.lli+Cuzio+42,+27100+Pavia+PV"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition hover:brightness-95"
+        style="background: var(--color-primary); color: var(--color-ink);"
+      >Apri in Google Maps</a>
+    </div>
+  </div>
+
+  <div class="flex justify-center items-center py-6 opacity-20 pointer-events-none">
+    <h2 class="text-[15vw] leading-none font-bold font-display tracking-tighter text-stroke select-none">DMK2</h2>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 border-t border-zinc-900 pt-8 flex flex-col md:flex-row items-center justify-between text-zinc-600 text-[10px] uppercase tracking-widest">
+    <p>&copy; 2026 {SITE.legalName} — P.IVA {SITE.vat}. Tutti i diritti riservati.</p>
+    <div class="flex gap-6 mt-4 md:mt-0">
+      <a href={`tel:${SITE.phones[0]}`} class="hover:text-zinc-400">0382 17 27 987</a>
+      <a href={`https://wa.me/${SITE.whatsapp}`} class="hover:text-zinc-400">WhatsApp</a>
+      <a href="/privacy" class="hover:text-zinc-400">Privacy</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Prose from '../components/ui/Prose.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { service } from '../lib/jsonld';
+
+const url = 'https://www.dmk2.it/norma-condominio';
+const description = "Installare un impianto fotovoltaico in condominio: cosa dicono gli articoli 1122-bis e 1102 del Codice Civile, l'obbligo di comunicazione all'amministratore, i limiti e il ruolo dell'assemblea.";
+
+const jsonLd = [service({ name: 'Impianti fotovoltaici in condominio', description, serviceType: 'Consulenza normativa condominio', url })];
+---
+<BaseLayout title="Norma impianti in condominio — Fotovoltaico e Codice Civile | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Condomini"
+    title="Fotovoltaico in condominio: cosa dice la norma"
+    subtitle="Per installare un impianto fotovoltaico privato in condominio è fondamentale fare riferimento agli articoli 1122-bis e 1102 del Codice Civile."
+  />
+
+  <section class="py-12 px-6">
+    <Prose>
+      <p>La norma permette al singolo condomino di installare l'impianto su superfici comuni, come il lastrico solare, <strong>senza l'autorizzazione dell'assemblea</strong>, ma con la sola obbligazione di comunicare le modalità dell'intervento all'amministratore. L'installazione è permessa a condizione che l'impianto non pregiudichi la stabilità, la sicurezza o il decoro architettonico dell'edificio.</p>
+
+      <h2>Cosa dice la legge</h2>
+      <ul>
+        <li><strong>Art. 1122-bis Codice Civile:</strong> consente l'installazione di impianti per la produzione di energia da fonti rinnovabili destinati a singole unità abitative del condominio, anche senza l'autorizzazione dell'assemblea, su lastrici solari e altre superfici comuni.</li>
+        <li><strong>Obbligo di comunicazione:</strong> se l'installazione comporta modifiche alle parti comuni, l'interessato deve darne comunicazione all'amministratore, specificando il tipo di intervento.</li>
+      </ul>
+
+      <h2>I limiti all'installazione</h2>
+      <ul>
+        <li><strong>Stabilità e decoro:</strong> l'impianto non deve pregiudicare la stabilità e il decoro architettonico dell'edificio. L'assemblea può opporsi o chiedere modifiche se queste condizioni non vengono rispettate.</li>
+        <li><strong>Regolamento di condominio:</strong> vanno rispettate eventuali clausole del regolamento che stabiliscono diverse forme di utilizzo delle parti comuni (ad esempio l'uso del tetto come stenditoio).</li>
+      </ul>
+
+      <h2>Il ruolo dell'assemblea</h2>
+      <ul>
+        <li><strong>Modalità di esecuzione:</strong> l'assemblea può deliberare sulle modalità degli interventi per tutelare stabilità, sicurezza e decoro architettonico.</li>
+        <li><strong>Ripartizione dell'uso:</strong> a richiesta degli interessati, può ripartire l'uso del lastrico solare e delle altre superfici comuni, salvaguardando le forme d'uso già in atto.</li>
+        <li><strong>Garanzia:</strong> in alcuni casi può subordinare l'esecuzione dell'impianto alla prestazione di un'idonea garanzia contro eventuali danni.</li>
+      </ul>
+
+      <h2>Fotovoltaico su balcone: è possibile?</h2>
+      <p>No: non è fisicamente e normativamente possibile installare un classico impianto da 3 o 4 kW posizionando i pannelli direttamente sulla ringhiera o sul parapetto di un normale balcone. Per raggiungere quella potenza servono pannelli standard montati su tetto o su strutture dedicate, con pratiche burocratiche ordinarie e verifiche statiche e di sicurezza. I balconi tradizionali non sono progettati per sopportare peso, ingombro e sollecitazioni di un impianto di queste dimensioni.</p>
+      <p>Esistono invece piccoli sistemi "plug &amp; play" da balcone, con potenze molto inferiori (tipicamente poche centinaia di watt), che seguono regole semplificate. Non sostituiscono un impianto da 3/4 kW, ma possono integrare i consumi domestici. Prima di qualsiasi scelta è comunque consigliabile una valutazione tecnica e normativa da parte di un professionista abilitato.</p>
+    </Prose>
+  </section>
+
+  <ContattiCta />
+</BaseLayout>

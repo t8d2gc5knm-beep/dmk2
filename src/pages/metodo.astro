@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Manifesto from '../components/sections/Manifesto.astro';
+import StatBand from '../components/sections/StatBand.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import MediaBanner from '../components/ui/MediaBanner.astro';
+import Prose from '../components/ui/Prose.astro';
+import { Icon } from 'astro-icon/components';
+import metodoImg from '../assets/photos/tecnico-pannelli.jpeg';
+
+const description = 'Il metodo DMK2: progettazione e installazione interne, nessun subappalto, un solo brand Made in Germany, pratiche GSE gestite da noi e garanzia 20 anni.';
+
+// Punti del metodo, tutti da contenuti già approvati (bento, manifesto, soluzioni).
+const pilastri = [
+  { icon: 'lucide:drafting-compass', t: 'Progettazione interna', d: 'Ogni impianto è dimensionato dai nostri tecnici, sopralluogo alla mano.' },
+  { icon: 'lucide:ban', t: 'Mai in subappalto', d: 'Installiamo con il nostro team: un solo responsabile dall\'inizio alla fine.' },
+  { icon: 'lucide:layers', t: 'Un solo brand', d: 'Non mescoliamo marchi: pannelli, inverter e accumulo dello stesso produttore, Made in Germany.' },
+  { icon: 'lucide:file-check-2', t: 'Pratiche GSE incluse', d: 'Progettazione, installazione e pratiche gestite internamente. Dalla A alla Z.' },
+  { icon: 'lucide:shield-check', t: 'Garanzia 20 anni', d: 'Un solo interlocutore, una sola garanzia.' },
+  { icon: 'lucide:award', t: 'SENEC Alliance Partner', d: 'Tecnologia Made in Germany, senza prodotti cinesi.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Il metodo DMK2',
+    description,
+    url: 'https://www.dmk2.it/metodo',
+  },
+];
+---
+<BaseLayout title="Il metodo DMK2 — un solo interlocutore, una sola garanzia" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Il metodo DMK2"
+    title="Come lavoriamo"
+    subtitle="Progettazione e installazione interne, un solo brand Made in Germany, nessun subappalto. Un solo interlocutore, una sola garanzia."
+  />
+
+  <MediaBanner src={metodoImg} alt="Tecnico DMK2 accanto a un campo fotovoltaico con documentazione di progetto" caption="Progettazione e sopralluogo a cura dei nostri tecnici" eager />
+
+  <!-- Chi siamo -->
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Chi siamo</h2>
+      <p>DMK2 s.r.l. è un'azienda di Pavia che progetta e installa in Lombardia, Piemonte e Liguria impianti fotovoltaici, pompe di calore e climatizzazione, con l'incentivo del Conto Termico 3.0 fino al 65% e la detrazione fiscale del 50%. Prodotti e servizi pensati per ottenere la massima efficienza e durata nel tempo.</p>
+      <p>Offriamo un servizio completo per la fornitura e l'installazione: ci occupiamo di tutto, dalla progettazione alle pratiche GSE. Il nostro team gestisce ogni attività — installazione dei pannelli, cablaggio, configurazione del monitoraggio da remoto, allaccio alla rete e certificato di conformità — garantendo un impianto efficiente e affidabile nel tempo. Con il nostro servizio chiavi in mano puoi stare tranquillo: un solo interlocutore, dalla A alla Z.</p>
+    </Prose>
+  </section>
+
+  <!-- Pilastri del metodo -->
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-reveal-stagger>
+      {pilastri.map((p) => (
+        <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+          <span class="inline-flex p-3 rounded-lg bg-white/5 border border-white/10 mb-4" style="color: var(--color-primary);"><Icon name={p.icon} class="w-5 h-5" /></span>
+          <h2 class="text-lg font-semibold font-display text-white mb-1">{p.t}</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">{p.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Manifesto />
+  <StatBand />
+  <p class="text-center text-xs text-zinc-600 px-6 -mt-2 pb-4">I numeri sono indicativi e variano in base all'impianto: la valutazione puntuale è redatta dai nostri tecnici.</p>
+  <ContattiCta />
+</BaseLayout>

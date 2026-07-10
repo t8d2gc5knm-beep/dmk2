@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.dmk2.it/sitemap-index.xml

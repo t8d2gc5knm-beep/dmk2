@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Prose from '../components/ui/Prose.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { Icon } from 'astro-icon/components';
+
+const description = 'Tutti gli incentivi per fotovoltaico, pompe di calore e efficienza energetica: detrazione fiscale 50%, Conto Termico 3.0 fino al 65%, contributo PNRR 40% per comuni sotto i 50.000 abitanti e bandi regionali per le imprese.';
+
+const incentivi = [
+  {
+    icon: 'lucide:percent',
+    t: 'Detrazione fiscale 50%',
+    d: "Per l'installazione di impianti fotovoltaici. Da gennaio 2025 la detrazione è riservata alle prime case abitate dal proprietario. Un notevole risparmio sul costo dell'impianto per l'utente residenziale.",
+    href: null,
+    tag: 'Residenziale',
+  },
+  {
+    icon: 'lucide:flame',
+    t: 'Conto Termico 3.0 — fino al 65%',
+    d: 'Dal 25 dicembre 2025, contributo a fondo perduto per pompe di calore, solare termico, efficientamento e fotovoltaico con accumulo. Fino al 100% per scuole e ospedali.',
+    href: '/conto-termico-3-0',
+    tag: 'Fino al 65%',
+  },
+  {
+    icon: 'lucide:hand-coins',
+    t: 'Contributo PNRR 40%',
+    d: 'Contributo in conto capitale del 40% per impianti fino a 1 MW in comuni sotto i 50.000 abitanti, inseriti in una CER o in autoconsumo collettivo. Domanda entro il 30 novembre 2025.',
+    href: '/comunita-energetica',
+    tag: 'A fondo perduto',
+  },
+  {
+    icon: 'lucide:building-2',
+    t: 'Bando imprese Piemonte 2026',
+    d: '"Energie rinnovabili nelle Imprese 2026" (PR FESR 2021-2027): contributo per nuovi impianti fotovoltaici, accumulo e colonnine per imprese con sede o unità operativa in Piemonte.',
+    href: '/fotovoltaico-aziendale',
+    tag: 'Imprese',
+  },
+  {
+    icon: 'lucide:store',
+    t: 'Bando Microimprese Lombardia 2025',
+    d: 'Contributo a fondo perduto per i piccoli investimenti produttivi delle microimprese lombarde (meno di 10 addetti, fatturato fino a 2 mln €): beni strumentali, digitalizzazione ed efficienza energetica.',
+    href: '/contatti',
+    tag: 'Microimprese',
+  },
+  {
+    icon: 'lucide:tractor',
+    t: 'Bando Agrivoltaico',
+    d: 'Contributo a fondo perduto per impianti fotovoltaici sulle coperture di edifici agricoli (stalle, fienili, capannoni), con circa 789 milioni di euro di risorse PNRR.',
+    href: '/agri-solare',
+    tag: 'Agricoltura',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Incentivi e agevolazioni DMK2',
+    description,
+    url: 'https://www.dmk2.it/incentivi',
+  },
+];
+---
+<BaseLayout title="Incentivi 2025/2026 — Detrazione 50%, Conto Termico, PNRR | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Agevolazioni"
+    title="Incentivi e detrazioni"
+    subtitle="Detrazione 50%, Conto Termico 3.0, contributo PNRR e bandi regionali: DMK2 è costantemente aggiornata su tutte le forme di incentivo e gestisce l'iter per te, con un servizio chiavi in mano."
+  />
+
+  <section class="px-6 pb-16">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-reveal-stagger>
+      {incentivi.map((it) => (
+        <div class="hover-lift group relative flex flex-col rounded-xl border border-white/10 bg-white/[0.02] p-7">
+          <div class="flex items-center justify-between mb-5">
+            <span class="inline-flex p-3 rounded-lg bg-white/5 border border-white/10" style="color: var(--color-primary);"><Icon name={it.icon} class="w-6 h-6" /></span>
+            <span class="text-[10px] font-bold uppercase tracking-widest rounded-full px-3 py-1 bg-white/5 border border-white/10 text-zinc-400">{it.tag}</span>
+          </div>
+          <h2 class="text-lg font-semibold font-display text-white mb-2">{it.t}</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed flex-1">{it.d}</p>
+          <a href={it.href ?? '/contatti'} class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold" style="color: var(--color-primary);">
+            {it.href ? 'Scopri di più' : 'Richiedi informazioni'} <Icon name="lucide:arrow-right" class="w-4 h-4" />
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="pb-16 px-6">
+    <Prose>
+      <h2>Ci occupiamo noi di tutte le pratiche</h2>
+      <p>DMK2 è costantemente aggiornata su tutte le forme di incentivo e agevolazione fiscale e, grazie ai propri consulenti interni, offre un servizio chiavi in mano che permette di accedere in modo semplice ed efficace alle migliori condizioni economiche. Gestiamo la richiesta e l'ottenimento delle agevolazioni previste dal GSE, garantendo un ritorno economico ancora più vantaggioso.</p>
+      <p class="text-sm text-zinc-500">Gli incentivi sono soggetti a requisiti e alla normativa vigente. Percentuali, massimali e scadenze possono variare: la valutazione di fattibilità è redatta dai nostri tecnici.</p>
+    </Prose>
+  </section>
+
+  <ContattiCta />
+</BaseLayout>

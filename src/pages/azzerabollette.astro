@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import LeadForm from '../components/forms/LeadForm.astro';
+import Faq from '../components/sections/Faq.astro';
+import MediaBanner from '../components/ui/MediaBanner.astro';
+import Prose from '../components/ui/Prose.astro';
+import { Icon } from 'astro-icon/components';
+import { service, faqPage } from '../lib/jsonld';
+import accumuloImg from '../assets/photos/tetto-fotovoltaico.jpeg';
+
+const url = 'https://www.dmk2.it/azzerabollette';
+const description = 'Fotovoltaico con accumulo SENEC per la casa: produci, immagazzini e consumi la tua energia per ridurre al minimo la bolletta. Progettazione e installazione DMK2, chiavi in mano.';
+
+const benefici = [
+  { icon: 'lucide:sun-medium', t: 'Produci la tua energia', d: 'Pannelli bifacciali SENEC.Solar M430 installati e dimensionati sul tuo tetto e sui tuoi consumi.' },
+  { icon: 'lucide:battery-charging', t: 'Accumula per la sera', d: "Con la batteria SENEC usi di notte l'energia prodotta di giorno, aumentando l'autosufficienza." },
+  { icon: 'lucide:layers', t: 'Un solo brand', d: 'Pannelli, inverter e accumulo dello stesso produttore: compatibile anche con impianti esistenti.' },
+  { icon: 'lucide:key-round', t: 'Chiavi in mano', d: 'Sopralluogo, progetto, installazione e pratiche GSE: tutto gestito internamente da DMK2.' },
+];
+
+const passi = [
+  { n: '01', t: 'Sopralluogo e analisi', d: 'Valutiamo tetto, consumi e obiettivi per dimensionare correttamente impianto e accumulo.' },
+  { n: '02', t: 'Progetto e preventivo', d: 'Ricevi una proposta chiara, senza brand mescolati e senza sorprese.' },
+  { n: '03', t: 'Installazione', d: 'Montaggio e connessione a cura del nostro team, mai in subappalto.' },
+  { n: '04', t: 'Pratiche e avvio', d: 'Gestiamo le pratiche GSE e ti accompagniamo fino alla messa in esercizio.' },
+];
+
+const faqs = [
+  { q: "Perché aggiungere l'accumulo al fotovoltaico?", a: "L'accumulo ti permette di conservare l'energia prodotta di giorno e utilizzarla la sera, aumentando la quota di autoconsumo e riducendo il prelievo dalla rete." },
+  { q: 'Posso partire dal solo fotovoltaico e aggiungere la batteria dopo?', a: 'Sì. Progettiamo impianti predisposti all\'accumulo, così puoi ampliare in un secondo momento. La soluzione SENEC è compatibile anche con impianti già esistenti.' },
+  { q: 'Quali incentivi o detrazioni posso usare?', a: 'Sono previste detrazioni fiscali secondo la normativa vigente. La valutazione puntuale, con requisiti e importi aggiornati, è redatta dai nostri tecnici.' },
+  { q: 'Chi segue installazione e pratiche?', a: 'Tutto il percorso — progettazione, installazione e pratiche GSE — è seguito internamente dal team DMK2. Un solo interlocutore, una sola garanzia.' },
+];
+
+const jsonLd = [
+  service({ name: 'Fotovoltaico con accumulo per la casa', description, serviceType: 'Impianto fotovoltaico residenziale con accumulo', url }),
+  faqPage(faqs),
+];
+---
+<BaseLayout
+  title="Azzera la Bolletta — Fotovoltaico + Accumulo SENEC | DMK2"
+  description={description}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="Per la casa"
+    title="Produci, accumula, consuma la tua energia"
+    subtitle="Fotovoltaico con accumulo SENEC, progettato e installato da noi. Un solo brand, chiavi in mano, pratiche GSE incluse."
+  />
+
+  <MediaBanner src={accumuloImg} alt="Impianto fotovoltaico residenziale installato da DMK2 su tetto" caption="Impianto fotovoltaico residenziale — installazione DMK2" eager />
+
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-stagger>
+      {benefici.map((b) => (
+        <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 flex gap-4">
+          <span class="shrink-0 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 h-fit" style="color: var(--color-primary);"><Icon name={b.icon} class="w-5 h-5" /></span>
+          <div>
+            <h2 class="text-lg font-semibold font-display text-white mb-1">{b.t}</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">{b.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Risparmio garantito sulle utenze, dal 75 al 90%</h2>
+      <p>L'impianto fotovoltaico installato da DMK2 permette di ottenere un risparmio energetico sicuro e significativo: grazie alle sue prestazioni avanzate è possibile ridurre i consumi delle utenze dal 75% al 90%. Investire in un impianto fotovoltaico DMK2 significa non solo risparmiare sulle utenze, ma diventare liberi e indipendenti da un mercato — quello dell'energia elettrica — sempre più incerto e inaffidabile.</p>
+      <h3>Ti proteggi dai rincari e ti rendi indipendente</h3>
+      <p>Installare un impianto fotovoltaico SENEC ti garantisce l'indipendenza energetica necessaria per proteggerti dagli aumenti continui dei prezzi dell'energia. L'impianto convoglia l'energia solare in batterie di accumulo, consentendoti di utilizzarla anche durante la notte o in caso di black-out. L'autonomia energetica ti permette di risparmiare sui costi e di contribuire attivamente alla salvaguardia dell'ambiente.</p>
+      <h3>L'energia che produci e non consumi, la cedi in rete</h3>
+      <p>Il fotovoltaico offre non solo la possibilità di produrre energia sostenibile, ma anche di venderla alla rete e ottenere un vantaggio economico. Grazie a specifici meccanismi di incentivazione è possibile ottenere un prezzo vantaggioso per l'energia immessa nella rete elettrica nazionale: questo contribuisce a ridurre la bolletta e permette di generare un reddito aggiuntivo.</p>
+    </Prose>
+  </section>
+
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-semibold font-display tracking-tight text-center mb-12" data-reveal>Il percorso, dalla A alla Z</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-reveal-stagger>
+        {passi.map((s) => (
+          <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+            <div class="text-3xl font-bold font-display mb-3" style="color: var(--color-primary);">{s.n}</div>
+            <h3 class="font-semibold text-white mb-1">{s.t}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">{s.d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-xs text-zinc-600 mt-8">Detrazioni e requisiti soggetti alla normativa vigente. La valutazione di fattibilità è redatta dai nostri tecnici.</p>
+    </div>
+  </section>
+
+  <section class="py-16 px-6">
+    <div class="max-w-2xl mx-auto text-center" data-reveal>
+      <h2 class="text-3xl md:text-5xl font-bold font-display mb-4 tracking-tighter">Inizia da un <span style="color: var(--color-primary);">preventivo gratuito</span></h2>
+      <p class="text-zinc-400 mb-10">Lasciaci i tuoi dati: un tecnico DMK2 ti ricontatta per dimensionare l'impianto giusto per la tua casa.</p>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
+        <LeadForm variant="b2c" />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+</BaseLayout>

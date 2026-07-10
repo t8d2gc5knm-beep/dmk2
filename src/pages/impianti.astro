@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { Icon } from 'astro-icon/components';
+
+const description = 'Il catalogo completo degli impianti DMK2: fotovoltaico residenziale con accumulo SENEC, fotovoltaico aziendale, pompe di calore Viessmann, solare termico, climatizzazione, infissi a taglio termico e agri-solare.';
+
+// Descrizioni reali migrate dal vecchio sito.
+const impianti = [
+  {
+    icon: 'lucide:sun-medium',
+    color: 'var(--color-primary)',
+    t: 'Fotovoltaico residenziale + Accumulo SENEC',
+    d: "Un impianto fotovoltaico installato da DMK2 permette di ridurre i consumi delle utenze dal 75% al 90%. Con l'accumulo SENEC usi la tua energia anche di notte e in caso di black-out.",
+    href: '/azzerabollette',
+  },
+  {
+    icon: 'lucide:building-2',
+    color: 'var(--color-secondary)',
+    t: 'Fotovoltaico aziendale',
+    d: 'Le aziende, energivore e non, possono ospitare un impianto fotovoltaico SENEC sui propri spazi con un contratto di noleggio operativo, senza costi iniziali e con energia fino al 50% più economica.',
+    href: '/fotovoltaico-aziendale',
+  },
+  {
+    icon: 'lucide:thermometer-sun',
+    color: 'var(--color-eco)',
+    t: 'Pompe di calore Viessmann',
+    d: "L'ampia gamma di pompe di calore Viessmann copre le diverse esigenze di fabbisogno termico. Impiegabili in nuove costruzioni e riqualificazioni, anche abbinate a impianti solari o di riscaldamento a gasolio o gas già esistenti.",
+    href: '/pompe-di-calore',
+  },
+  {
+    icon: 'lucide:flame',
+    color: 'var(--color-primary)',
+    t: 'Solare termico',
+    d: "I collettori della gamma Viessmann Vitosol sfruttano l'energia del sole per il riscaldamento dell'acqua sanitaria o a supporto delle caldaie esistenti. In questo modo è possibile utilizzare fino al 70% di energia in meno.",
+    href: null,
+  },
+  {
+    icon: 'lucide:wind',
+    color: 'var(--color-secondary)',
+    t: 'Climatizzazione e condizionatori',
+    d: 'Soluzioni di climatizzazione ad alta efficienza per il comfort di casa e ufficio in ogni stagione.',
+    href: null,
+  },
+  {
+    icon: 'lucide:blinds',
+    color: 'var(--color-primary)',
+    t: 'Infissi a taglio termico',
+    d: 'Serramenti su misura in PVC, alluminio e legno-alluminio, ad alto isolamento termico e acustico. Più comfort, meno dispersioni, bollette più leggere.',
+    href: '/infissi',
+  },
+  {
+    icon: 'lucide:tractor',
+    color: 'var(--color-eco)',
+    t: 'Agri-solare',
+    d: 'Fotovoltaico per il settore agricolo sulle coperture di stalle, fienili, magazzini e capannoni, con il bando Agrivoltaico e contributo a fondo perduto.',
+    href: '/agri-solare',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Impianti DMK2',
+    description,
+    url: 'https://www.dmk2.it/impianti',
+  },
+];
+---
+<BaseLayout title="Impianti — Fotovoltaico, Pompe di Calore, Solare Termico, Infissi | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Prodotti e servizi"
+    title="Tutti i nostri impianti"
+    subtitle="Prodotti e servizi che permettono di ottenere la massima efficienza e durata nel tempo. Progettazione, installazione e pratiche GSE gestite internamente, dalla A alla Z."
+  />
+
+  <section class="px-6 pb-16">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-reveal-stagger>
+      {impianti.map((it) => (
+        <div class="hover-lift group relative flex flex-col rounded-xl border border-white/10 bg-white/[0.02] p-7">
+          <span class="inline-flex p-3 rounded-lg bg-white/5 border border-white/10 mb-5 w-fit" style={`color: ${it.color};`}><Icon name={it.icon} class="w-6 h-6" /></span>
+          <h2 class="text-xl font-semibold font-display text-white mb-2">{it.t}</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed flex-1">{it.d}</p>
+          {it.href ? (
+            <a href={it.href} class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold" style="color: var(--color-primary);">
+              Scopri di più <Icon name="lucide:arrow-right" class="w-4 h-4" />
+            </a>
+          ) : (
+            <a href="/contatti" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-white transition-colors">
+              Richiedi informazioni <Icon name="lucide:arrow-right" class="w-4 h-4" />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <ContattiCta />
+</BaseLayout>

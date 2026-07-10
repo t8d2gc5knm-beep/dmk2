@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Prose from '../components/ui/Prose.astro';
+import Faq from '../components/sections/Faq.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { Icon } from 'astro-icon/components';
+import { service, faqPage } from '../lib/jsonld';
+
+const url = 'https://www.dmk2.it/conto-termico-3-0';
+const description = 'Conto Termico 3.0: in vigore dal 25 dicembre 2025, incentivo a fondo perduto fino al 65% (100% per scuole e ospedali) per pompe di calore, solare termico, fotovoltaico con accumulo e efficientamento. Guida DMK2.';
+
+// `to`/`low`/`prefix`/`suffix` abilitano il count-up (come la StatBand della landing);
+// senza `to` il valore resta statico (es. una data). `n` è il testo finale (fallback).
+const facts: { n: string; l: string; to?: number; low?: number; prefix?: string; suffix?: string }[] = [
+  { n: '25 dic 2025', l: 'entrata in vigore, sostituisce il 2.0' },
+  { n: 'fino al 65%', to: 65, prefix: 'fino al ', suffix: '%', l: 'delle spese ammissibili (100% scuole/ospedali)' },
+  { n: '900 mln €', to: 900, suffix: ' mln €', l: 'fondo annuale (500 privati, 400 PA/Terzo Settore)' },
+  { n: '2–5 anni', low: 2, to: 5, suffix: ' anni', l: 'rate se oltre 15.000 €, altrimenti unica soluzione' },
+];
+
+const massimali = [
+  ['Fino a 20 kW', '1.500 €/kW'],
+  ['20 kW – 200 kW', '1.200 €/kW'],
+  ['200 kW – 600 kW', '1.100 €/kW'],
+  ['600 kW – 1.000 kW', '1.050 €/kW'],
+  ['Sistemi di accumulo', '1.000 €/kWh'],
+];
+
+const faqs = [
+  { q: "Cos'è il Conto Termico 3.0?", a: "È un incentivo statale erogato dal GSE che prevede contributi a fondo perduto per l'incremento dell'efficienza energetica degli edifici esistenti e la produzione di energia termica da fonti rinnovabili e sistemi ad alta efficienza." },
+  { q: 'Quando entra in vigore?', a: 'Il Conto Termico 3.0 entra in vigore il 25 dicembre 2025. Le domande presentate prima di tale data restano soggette al regime precedente (Conto Termico 2.0).' },
+  { q: 'Chi può accedere?', a: 'Pubbliche Amministrazioni (incluse scuole, ospedali e RSA), privati e imprese, Enti del Terzo Settore e cooperative sociali (equiparate alle PA). Sia i soggetti pubblici che privati possono avvalersi di una ESCO tramite contratto di prestazione energetica.' },
+  { q: 'Quali interventi sono incentivabili?', a: 'Due macrocategorie: Titolo II — efficientamento (isolamento, sostituzione serramenti, schermature, building automation, illuminazione LED); Titolo III — produzione di energia termica da rinnovabili (pompe di calore, caldaie a biomassa, solare termico). Novità: fotovoltaico con accumulo se installato contestualmente alla sostituzione dell\'impianto di riscaldamento.' },
+  { q: 'I privati possono usarlo per il fotovoltaico residenziale?', a: 'No: i privati non possono usufruire del Conto Termico 3.0 per il fotovoltaico su edifici residenziali. Per il fotovoltaico l\'agevolazione è ammessa solo su edifici non residenziali dell\'ambito terziario, e in abbinamento a pompa di calore.' },
+  { q: 'A quanto ammonta il contributo?', a: "Di norma non può eccedere il 65% delle spese; per le imprese varia dal 25% al 65%; può arrivare al 100% per edifici di comuni fino a 15.000 abitanti e per specifici edifici pubblici (scuole, ospedali, RSA)." },
+  { q: 'Come viene erogato?', a: 'In un\'unica soluzione se l\'intervento è ≤ 15.000 € (entro circa 60 giorni dalla fine lavori), oppure in rate annuali costanti da 2 a 5 anni per importi superiori.' },
+  { q: 'Entro quando va inoltrata la domanda?', a: 'Nel caso di accesso diretto, la richiesta va caricata sul Portaltermico del GSE entro 90 giorni dalla fine dei lavori.' },
+  { q: 'È cumulabile con altri incentivi?', a: 'Gli incentivi sono riconosciuti solo se non sono concessi altri incentivi statali sullo stesso intervento (fatti salvi fondi di garanzia, di rotazione e contributi in conto interesse). È però possibile, ad esempio, usare l\'Ecobonus per il cappotto e il Conto Termico per il solare termico.' },
+  { q: 'Serve la diagnosi energetica?', a: 'È obbligatoria per le opere più complesse (isolamento termico, riqualificazione NZEB, impianti ≥ 200 kW o solare termico > 100 m²).' },
+];
+
+const jsonLd = [
+  service({ name: 'Conto Termico 3.0', description, serviceType: 'Consulenza incentivo Conto Termico 3.0', url }),
+  faqPage(faqs),
+];
+---
+<BaseLayout title="Conto Termico 3.0 — Incentivo fino al 65% | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Incentivo"
+    title="Conto Termico 3.0"
+    subtitle="Dal 25 dicembre 2025 il nuovo Conto Termico 3.0 sostituisce la versione 2.0: contributi a fondo perduto fino al 65% per pompe di calore, solare termico, efficientamento e fotovoltaico con accumulo."
+  />
+
+  <!-- Fatti chiave -->
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4" data-reveal-stagger>
+      {facts.map((s) => (
+        <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 text-center">
+          <div
+            class="text-2xl md:text-3xl font-bold font-display"
+            style="color: var(--color-primary);"
+            data-count={s.to != null ? '' : undefined}
+            data-to={s.to != null ? String(s.to) : undefined}
+            data-low={s.low != null ? String(s.low) : undefined}
+            data-prefix={s.prefix ?? undefined}
+            data-suffix={s.suffix ?? undefined}
+          >{s.n}</div>
+          <div class="text-sm text-zinc-400 mt-1">{s.l}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Il nuovo Conto Termico 3.0: una riforma profonda</h2>
+      <p>A partire dal <strong>25 dicembre 2025</strong> il panorama degli incentivi per l'efficienza energetica cambia ufficialmente con l'attivazione del Conto Termico 3.0. L'aggiornamento sostituisce integralmente la versione 2.0, introducendo criteri più moderni e una platea di beneficiari più vasta. Non si tratta di un restyling, ma di una riforma volta a promuovere l'elettrificazione dei consumi e la decarbonizzazione.</p>
+
+      <h3>Nuovi soggetti ammessi</h3>
+      <ul>
+        <li>Enti del Terzo Settore, ora equiparati alle PA per le agevolazioni;</li>
+        <li>Configurazioni di autoconsumo, incluse le Comunità Energetiche Rinnovabili (CER);</li>
+        <li>Edilizia non residenziale, con criteri di ammissibilità ampliati.</li>
+      </ul>
+
+      <h3>Interventi incentivabili</h3>
+      <ul>
+        <li><strong>Efficientamento dell'involucro:</strong> coibentazioni, sostituzione di serramenti, schermature solari, domotica e illuminazione LED;</li>
+        <li><strong>Sistemi a fonti rinnovabili:</strong> pompe di calore, caldaie a biomassa certificate e solare termico. Novità: il fotovoltaico con accumulo, purché installato contestualmente alla sostituzione dell'impianto di riscaldamento.</li>
+      </ul>
+
+      <h3>Massimali di spesa incentivabile</h3>
+      <p>L'incentivo è calcolato come percentuale (fino al 65%) delle spese ammissibili, entro i limiti di costo basati sulla potenza installata:</p>
+    </Prose>
+
+    <div class="max-w-3xl mx-auto mt-6 overflow-x-auto">
+      <table class="w-full text-sm border border-white/10 rounded-xl overflow-hidden">
+        <thead>
+          <tr class="bg-white/[0.04] text-zinc-400 text-left">
+            <th class="px-5 py-3 font-semibold">Taglia impianto</th>
+            <th class="px-5 py-3 font-semibold">Massimale</th>
+          </tr>
+        </thead>
+        <tbody>
+          {massimali.map(([t, m], i) => (
+            <tr class={i % 2 ? 'bg-white/[0.02]' : ''}>
+              <td class="px-5 py-3 text-zinc-300 border-t border-white/5">{t}</td>
+              <td class="px-5 py-3 font-semibold border-t border-white/5" style="color: var(--color-primary);">{m}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <Prose class="mt-10">
+      <h3>Cessione del credito e mandato all'incasso</h3>
+      <p>Il cliente finale (Soggetto Responsabile) può demandare l'incasso dell'incentivo a un terzo. Sono previste due modalità: il <strong>mandato irrevocabile all'incasso</strong> (l'impresa installatrice o una ESCo riceve direttamente il pagamento dal GSE, e il cliente versa solo la quota non coperta) e la <strong>cessione del credito</strong>, che rende l'incentivo più simile a uno sconto immediato in fattura.</p>
+    </Prose>
+
+    <div class="max-w-3xl mx-auto mt-10 rounded-xl border border-white/10 bg-white/[0.02] p-6 flex gap-4">
+      <span class="shrink-0 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 h-fit" style="color: var(--color-primary);"><Icon name="lucide:info" class="w-5 h-5" /></span>
+      <p class="text-sm text-zinc-400 leading-relaxed">Per orientarti tra le novità e ottimizzare l'investimento puoi affidarti a una ESCO certificata (UNI CEI 11352:2014), che gestisce interamente l'iter tecnico e finanziario. I dati indicati fanno riferimento alla normativa vigente: la valutazione puntuale è redatta dai nostri tecnici.</p>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+  <ContattiCta />
+</BaseLayout>

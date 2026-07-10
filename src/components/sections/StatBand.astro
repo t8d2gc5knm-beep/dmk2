@@ -1,0 +1,30 @@
+---
+// NOTA: numeri da confermare col cliente prima della pubblicazione.
+// Count-up all'ingresso nel viewport (vedi <script> in fondo).
+const stats = [
+  { to: 90, low: 75, suffix: '%', l: 'di risparmio in bolletta' },
+  { to: 50, suffix: '%', l: 'detrazione fiscale' },
+  { to: 65, suffix: '%', l: 'conto termico 3.0 (fino a)' },
+  { to: 20, suffix: ' anni', l: 'di garanzia, un solo interlocutore' },
+];
+const fmt = (s: { to: number; low?: number; suffix: string }) =>
+  s.low != null ? `${s.low}–${s.to}${s.suffix}` : `${s.to}${s.suffix}`;
+---
+<section class="px-6 pt-6 pb-8">
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4" data-reveal-stagger>
+    {stats.map((s) => (
+      <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 text-center">
+        <div
+          class="text-4xl md:text-5xl font-bold font-display tabular-nums"
+          style="color: var(--color-primary);"
+          data-count
+          data-to={String(s.to)}
+          data-low={s.low != null ? String(s.low) : ''}
+          data-suffix={s.suffix}
+        >{fmt(s)}</div>
+        <div class="text-sm text-zinc-400 mt-1">{s.l}</div>
+      </div>
+    ))}
+  </div>
+</section>
+

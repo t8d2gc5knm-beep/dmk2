@@ -1,0 +1,175 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './ui/Logo.astro';
+import { SITE } from '../lib/site';
+
+// Menu con dropdown: le voci di navigazione espongono le pagine reali,
+// distinte dai contenuti della landing.
+const groups = [
+  {
+    label: 'Impianti',
+    href: '/impianti',
+    items: [
+      { href: '/azzerabollette', label: 'Fotovoltaico + Accumulo' },
+      { href: '/fotovoltaico-aziendale', label: 'Fotovoltaico aziendale' },
+      { href: '/pompe-di-calore', label: 'Pompe di calore' },
+      { href: '/infissi', label: 'Infissi a taglio termico' },
+      { href: '/agri-solare', label: 'Agri-solare' },
+      { href: '/semplice-ristrutturare', label: 'Ristrutturazione' },
+      { href: '/impianti', label: 'Tutti gli impianti →' },
+    ],
+  },
+  {
+    label: 'Incentivi & CER',
+    href: '/incentivi',
+    items: [
+      { href: '/incentivi', label: 'Incentivi e detrazioni' },
+      { href: '/conto-termico-3-0', label: 'Conto Termico 3.0' },
+      { href: '/comunita-energetica', label: 'Comunità energetica (CER)' },
+      { href: '/autoconsumo-collettivo', label: 'Autoconsumo collettivo' },
+      { href: '/norma-condominio', label: 'Norma condominio' },
+    ],
+  },
+];
+const simple = [
+  { href: '/metodo', label: 'Il metodo' },
+  { href: '/contatti', label: 'Contatti' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href;
+const groupActive = (g: (typeof groups)[number]) =>
+  path === g.href || g.items.some((i) => i.href === path);
+---
+<header class="fixed top-0 left-0 w-full z-50 pt-6 px-4">
+  <nav id="nav-shell" class="nav-shell max-w-5xl mx-auto flex items-center justify-between bg-black/60 backdrop-blur-xl border border-white/10 rounded-full px-6 py-3 shadow-2xl">
+    <a href="/" aria-label="DMK2 — home">
+      <Logo size="sm" />
+    </a>
+
+    <div class="hidden md:flex items-center gap-7">
+      {groups.map((g) => (
+        <div class="relative group">
+          <a
+            href={g.href}
+            aria-current={groupActive(g) ? 'page' : undefined}
+            class:list={[
+              'nav-link inline-flex items-center gap-1 text-sm font-medium transition-colors',
+              groupActive(g) ? 'text-white' : 'text-zinc-400 hover:text-white',
+            ]}
+          >
+            {g.label}
+            <Icon name="lucide:chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
+          </a>
+          <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200">
+            <div class="rounded-2xl border border-white/10 bg-black/90 backdrop-blur-xl p-2 shadow-2xl">
+              {g.items.map((i) => (
+                <a
+                  href={i.href}
+                  aria-current={isActive(i.href) ? 'page' : undefined}
+                  class:list={[
+                    'block px-4 py-2.5 rounded-lg text-sm transition-colors',
+                    isActive(i.href) ? 'text-white bg-white/5' : 'text-zinc-300 hover:text-white hover:bg-white/5',
+                  ]}
+                >{i.label}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+      {simple.map((l) => (
+        <a
+          href={l.href}
+          aria-current={isActive(l.href) ? 'page' : undefined}
+          class:list={[
+            'nav-link text-sm font-medium transition-colors',
+            isActive(l.href) ? 'text-white' : 'text-zinc-400 hover:text-white',
+          ]}
+        >{l.label}</a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="/contatti" class="shiny-cta-solid hidden sm:inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider active:scale-95" style="color: var(--color-ink);">
+        Preventivo gratis <Icon name="lucide:arrow-right" class="w-3 h-3" />
+      </a>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/10 bg-white/5 text-white"
+        aria-label="Apri il menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="lucide:menu" class="w-5 h-5" data-icon-open />
+        <Icon name="lucide:x" class="w-5 h-5 hidden" data-icon-close />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div id="mobile-menu" class="md:hidden hidden max-w-5xl mx-auto mt-3 bg-black/90 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl max-h-[75vh] overflow-y-auto">
+    <div class="flex flex-col">
+      {groups.map((g) => (
+        <details class="group border-b border-white/5">
+          <summary class="flex items-center justify-between cursor-pointer list-none px-3 py-3 text-base font-semibold text-white">
+            {g.label}
+            <Icon name="lucide:chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="pb-2">
+            {g.items.map((i) => (
+              <a
+                href={i.href}
+                aria-current={isActive(i.href) ? 'page' : undefined}
+                class:list={[
+                  'block px-5 py-2.5 rounded-lg text-sm transition-colors',
+                  isActive(i.href) ? 'text-white bg-white/5' : 'text-zinc-300 hover:text-white hover:bg-white/5',
+                ]}
+              >{i.label}</a>
+            ))}
+          </div>
+        </details>
+      ))}
+      {simple.map((l) => (
+        <a
+          href={l.href}
+          aria-current={isActive(l.href) ? 'page' : undefined}
+          class:list={[
+            'px-3 py-3 rounded-lg text-base font-medium border-b border-white/5 transition-colors',
+            isActive(l.href) ? 'text-white' : 'text-zinc-300 hover:text-white',
+          ]}
+        >{l.label}</a>
+      ))}
+      <a href="/contatti" class="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 text-sm font-bold uppercase tracking-wider" style="background: var(--color-primary); color: var(--color-ink);">
+        Preventivo gratis <Icon name="lucide:arrow-right" class="w-4 h-4" />
+      </a>
+      <a href={`tel:${SITE.whatsapp}`} class="mt-2 inline-flex items-center justify-center gap-1.5 px-5 py-3 text-sm font-medium text-zinc-300">
+        <Icon name="lucide:phone" class="w-4 h-4" /> 379 177 4295
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Stato "scrolled" della navbar
+  const shell = document.getElementById('nav-shell');
+  if (shell) {
+    const onScroll = () => shell.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const open = toggle.querySelector('[data-icon-open]');
+    const close = toggle.querySelector('[data-icon-close]');
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('hidden') === false;
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Chiudi il menu' : 'Apri il menu');
+      open?.classList.toggle('hidden', isOpen);
+      close?.classList.toggle('hidden', !isOpen);
+    });
+  }
+</script>

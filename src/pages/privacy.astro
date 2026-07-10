@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout
+  title="Informativa Privacy | DMK2"
+  description="Informativa sul trattamento dei dati personali di DMK2 s.r.l. Documento in preparazione."
+  noindex={true}
+>
+  <PageHeader eyebrow="Legale" title="Informativa privacy" />
+  <section class="px-6 pb-4">
+    <div class="max-w-3xl mx-auto text-sm text-zinc-500" data-reveal>
+      <p>Titolare del trattamento: {SITE.legalName} — P.IVA {SITE.vat}. Contatti: <a href={`mailto:${SITE.email}`} class="underline" style="color: var(--color-primary);">{SITE.email}</a>.</p>
+    </div>
+  </section>
+  <Placeholder note="Testo dell'informativa privacy in preparazione: il documento completo (finalità, base giuridica, conservazione, diritti dell'interessato) va fornito/validato dal cliente e dal consulente legale." />
+</BaseLayout>

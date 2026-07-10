@@ -1,0 +1,37 @@
+---
+interface Props { variant?: 'b2c' | 'b2b'; }
+const { variant = 'b2c' } = Astro.props;
+// TODO: sostituire con il tuo endpoint Formspree reale
+const FORMSPREE = 'https://formspree.io/f/xxxxxxxx';
+---
+<form action={FORMSPREE} method="POST" class="space-y-4 text-left">
+  <div>
+    <label for="nome" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Nome</label>
+    <input id="nome" name="nome" type="text" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none" />
+  </div>
+  {variant === 'b2b' && (
+    <div>
+      <label for="ragione" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Ragione sociale</label>
+      <input id="ragione" name="ragione_sociale" type="text" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none" />
+    </div>
+  )}
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div>
+      <label for="tel" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Telefono</label>
+      <input id="tel" name="telefono" type="tel" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none" />
+    </div>
+    <div>
+      <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Email</label>
+      <input id="email" name="email" type="email" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none" />
+    </div>
+  </div>
+  <div>
+    <label for="msg" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Messaggio</label>
+    <textarea id="msg" name="messaggio" rows="3" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none"></textarea>
+  </div>
+  <label class="flex items-start gap-2 text-xs text-zinc-500">
+    <input type="checkbox" name="consenso" required class="mt-0.5" />
+    <span>Acconsento al trattamento dei dati personali per essere ricontattato. <a href="/privacy" class="underline" style="color: var(--color-primary);">Informativa privacy</a></span>
+  </label>
+  <button type="submit" class="w-full rounded-full px-8 py-4 font-bold transition hover:brightness-95" style="background: var(--color-primary); color: var(--color-ink);">Richiedi preventivo</button>
+</form>

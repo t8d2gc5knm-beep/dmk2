@@ -1,0 +1,19 @@
+---
+// Logo DMK2 — wordmark semplice nella palette del sito (giallo su scuro).
+interface Props {
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  tagline?: boolean;
+  class?: string;
+}
+const { size = 'sm', tagline = false, class: cls = '' } = Astro.props;
+const word = { sm: 'text-xl', md: 'text-2xl', lg: 'text-3xl', xl: 'text-5xl md:text-6xl' }[size];
+---
+<span class:list={['inline-flex flex-col leading-none', cls]}>
+  <span class:list={['font-display font-bold tracking-tight text-white', word]}>
+    DMK<span style="color: var(--color-primary);">2</span>
+  </span>
+  {tagline && (
+    <span class="mt-1.5 text-[9px] font-medium uppercase tracking-[0.18em] text-zinc-400">Tecnologie Energetiche Avanzate</span>
+  )}
+</span>
+<span class="sr-only">DMK2 — Tecnologie Energetiche Avanzate</span>

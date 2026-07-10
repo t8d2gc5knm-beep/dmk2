@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './ui/Logo.astro';
+// Intro "Reel argomenti": cut rapidi icona + parola, poi il logo DMK2.
+const items = [
+  { icon: 'lucide:sun-medium', label: 'Fotovoltaico' },
+  { icon: 'lucide:thermometer-sun', label: 'Pompe di calore' },
+  { icon: 'lucide:battery-charging', label: 'Accumulo SENEC' },
+  { icon: 'lucide:house', label: 'Indipendenza' },
+];
+---
+<div class="intro-overlay" aria-hidden="true">
+  <div class="reel-bg"></div>
+  <div class="reel-stage">
+    {items.map((it, i) => (
+      <div class="reel-item" style={`animation-delay:${i * 0.75}s`}>
+        <span class="reel-icon"><Icon name={it.icon} /></span>
+        <span class="reel-label">{it.label}</span>
+      </div>
+    ))}
+    <div class="reel-logo"><Logo size="xl" /></div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var el = document.currentScript.previousElementSibling;
+    // NB: si NASCONDE (non si rimuove) l'overlay. astro-icon definisce qui lo
+    // sprite <symbol> di alcune icone (es. sun-medium, thermometer-sun) usate
+    // anche altrove via <use>: rimuovere il nodo lascerebbe quei <use> orfani
+    // (icone vuote nella sezione Impianti).
+    function hideIntro() {
+      if (el) {
+        el.style.display = 'none';
+        el.setAttribute('hidden', '');
+      }
+      document.documentElement.classList.remove('intro-lock', 'intro-play');
+    }
+    if (!document.documentElement.classList.contains('intro-play')) {
+      hideIntro();
+      return;
+    }
+    setTimeout(hideIntro, 4700);
+  })();
+</script>

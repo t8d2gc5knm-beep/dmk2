@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import MediaBanner from '../components/ui/MediaBanner.astro';
+import Prose from '../components/ui/Prose.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { Icon } from 'astro-icon/components';
+import { service } from '../lib/jsonld';
+import infissiImg from '../assets/photos/infissi-profilo.jpeg';
+
+const url = 'https://www.dmk2.it/infissi';
+const description = 'Serramenti su misura ad alte prestazioni in PVC, alluminio e legno-alluminio: profili a 6 camere, ferramenta Roto, guarnizioni EPDM, posa certificata. Massimo isolamento termico e acustico, con detrazione 50%.';
+
+const ragioni = [
+  { n: '01', icon: 'lucide:layers', t: 'Profilo a 6 camere', d: 'I profili in PVC DMK2 sono a 6 camere, con profondità tra 76 mm e 92 mm, per il massimo isolamento termico e acustico. Le cavità interne funzionano come barriere, riducendo la dispersione di calore e aumentando la stabilità strutturale.' },
+  { n: '02', icon: 'lucide:cog', t: 'Ferramenta Roto', d: 'Ferramenta Roto Frank, tra le migliori al mondo per qualità "german made", durevolezza e innovazione. I sistemi come Roto NX garantiscono resistenza alla corrosione (Sil Level 6), sicurezza antieffrazione, comfort ed efficienza energetica.' },
+  { n: '03', icon: 'lucide:shield', t: 'Guarnizioni EPDM', d: 'Guarnizioni di alta qualità in EPDM: il sistema a tripla guarnizione assicura un\'eccellente tenuta all\'aria e all\'acqua, migliorando in modo significativo l\'isolamento termico e acustico.' },
+  { n: '04', icon: 'lucide:badge-check', t: 'Posa certificata', d: 'Non ci limitiamo a commercializzare l\'infisso: garantiamo l\'installazione con personale certificato (PosaClima / UNI 11673), materiali di sigillatura ad alte prestazioni (nastri autoespandenti, barriere vapore) e fissaggi strutturali.' },
+  { n: '05', icon: 'lucide:percent', t: 'Agevolazioni e incentivi', d: 'Grazie ai consulenti interni offriamo un servizio chiavi in mano per accedere alle migliori condizioni economiche, sfruttando ad esempio la detrazione del 50% per l\'abitazione principale confermata fino a dicembre 2026.' },
+  { n: '06', icon: 'lucide:ruler', t: 'Sopralluogo tecnico', d: 'Non ci fermiamo al preventivo online: effettuiamo un sopralluogo per valutare il tipo di muro, il controtelaio esistente e le esigenze specifiche, individuando la soluzione tecnica ideale ed evitando errori di misurazione.' },
+];
+
+const jsonLd = [service({ name: 'Infissi a taglio termico e serramenti su misura', description, serviceType: 'Serramenti e infissi', url })];
+---
+<BaseLayout title="Infissi a Taglio Termico — Serramenti su misura | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Efficienza dell'involucro"
+    title="Serramenti su misura, qualità che dura nel tempo"
+    subtitle="Infissi ad alte prestazioni per chi non si accontenta di un prodotto qualsiasi. Soluzioni in PVC, alluminio e legno-alluminio, con profili e vetri ad alto isolamento termico."
+  />
+
+  <MediaBanner src={infissiImg} alt="Profilo in sezione di un infisso a taglio termico" caption="Profilo a taglio termico" eager />
+
+  <section class="py-12 px-6">
+    <Prose>
+      <p>La nostra azienda è specializzata nella progettazione e realizzazione di serramenti d'eccellenza ad alte prestazioni, studiati su misura per ogni ambiente. Ogni finestra e ogni porta nasce dall'ascolto delle esigenze del cliente ed è realizzata con materiali selezionati, certificati e pensati per garantire massima efficienza energetica, isolamento acustico e lunga durata nel tempo.</p>
+      <p>Curando ogni dettaglio — dalle finiture alle guarnizioni, dai vetri alla ferramenta — assicuriamo serramenti che migliorano concretamente il comfort abitativo: temperature più stabili in tutte le stagioni, ambienti più silenziosi e un notevole risparmio sui consumi energetici. Proponiamo soluzioni in PVC, alluminio e legno-alluminio, selezionando solo profili e vetri ad alto isolamento termico.</p>
+    </Prose>
+  </section>
+
+  <section class="px-6 pb-12">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl md:text-4xl font-semibold font-display text-center text-white mb-12" data-reveal>6 buone ragioni per scegliere i nostri serramenti</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-reveal-stagger>
+        {ragioni.map((r) => (
+          <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex p-2.5 rounded-lg bg-white/5 border border-white/10" style="color: var(--color-primary);"><Icon name={r.icon} class="w-5 h-5" /></span>
+              <span class="text-2xl font-bold font-display text-zinc-700">{r.n}</span>
+            </div>
+            <h3 class="text-lg font-semibold font-display text-white mb-1">{r.t}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">{r.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Il nostro processo, dal sopralluogo alla posa</h2>
+      <p>Il servizio inizia con un accurato sopralluogo: i nostri tecnici effettuano rilievi precisi e valutano le caratteristiche dell'edificio. Da questi dati offriamo una consulenza personalizzata per individuare i serramenti più adatti in termini di prestazioni energetiche, sicurezza, estetica e budget. La produzione su misura garantisce tolleranze minime e un perfetto allineamento con le misure rilevate in cantiere.</p>
+      <p>L'installazione è eseguita esclusivamente da personale esperto, qualificato e certificato: massima attenzione all'isolamento termico e acustico, alla tenuta all'aria e all'acqua, all'uso di sigillanti e fissaggi idonei. Al termine effettuiamo i collaudi funzionali e rilasciamo la documentazione tecnica, le garanzie su prodotti e posa e le indicazioni per la corretta manutenzione.</p>
+
+      <h3>Certificazioni e prestazioni</h3>
+      <p>I nostri serramenti sono certificati secondo le principali norme europee (marcatura CE, standard UNI EN per isolamento termico, acustico e sicurezza). Ogni prodotto è accompagnato da dichiarazioni di prestazione chiare, con valori come trasmittanza termica, permeabilità all'aria e resistenza al vento. La combinazione di vetri basso-emissivi, guarnizioni ad alte prestazioni e profili durevoli riduce al minimo la manutenzione e aumenta il valore e la classe energetica dell'immobile.</p>
+    </Prose>
+
+    <div class="max-w-3xl mx-auto mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8 text-center" data-reveal>
+      <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color: var(--color-primary);">Preventivo gratuito</p>
+      <h3 class="text-2xl font-semibold font-display mb-4">Richiedi un preventivo per i tuoi serramenti</h3>
+      <p class="text-zinc-400 mb-6">Verrai ricontattato da un nostro tecnico per fissare un sopralluogo.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="tel:+393356319375" class="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold transition hover:brightness-95" style="background: var(--color-primary); color: var(--color-ink);"><Icon name="lucide:phone" class="w-4 h-4" /> 335 631 93 75</a>
+        <a href="/contatti" class="inline-flex items-center gap-2 rounded-full px-8 py-4 bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium hover:text-white transition">Preventivo online <Icon name="lucide:arrow-right" class="w-4 h-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <ContattiCta />
+</BaseLayout>

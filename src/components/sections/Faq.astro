@@ -1,0 +1,21 @@
+---
+interface FaqItem { q: string; a: string; }
+interface Props { title?: string; items: FaqItem[]; }
+const { title = 'Domande frequenti', items } = Astro.props;
+---
+<section class="py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-semibold font-display tracking-tight text-center mb-12" data-reveal>{title}</h2>
+    <div class="space-y-3" data-reveal-stagger>
+      {items.map((it) => (
+        <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-6 py-5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-medium text-white">
+            <span>{it.q}</span>
+            <span class="ml-4 shrink-0 text-xl transition-transform group-open:rotate-45" style="color: var(--color-primary);" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-4 text-zinc-400 leading-relaxed">{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

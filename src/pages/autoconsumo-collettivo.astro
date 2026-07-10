@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Prose from '../components/ui/Prose.astro';
+import Faq from '../components/sections/Faq.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { Icon } from 'astro-icon/components';
+import { service, faqPage } from '../lib/jsonld';
+
+const url = 'https://www.dmk2.it/autoconsumo-collettivo';
+const description = "Autoconsumo collettivo (AUC) per condomini ed edifici plurifamiliari: un impianto fotovoltaico condiviso tra le utenze dello stesso edificio, con incentivi GSE e contributo PNRR 40% per comuni sotto i 50.000 abitanti.";
+
+const benefici = [
+  { icon: 'lucide:users', t: 'Energia condivisa', d: "Un impianto sulle parti comuni produce energia che i condomini autoconsumano insieme, nello stesso edificio." },
+  { icon: 'lucide:building', t: 'Pensato per i condomini', d: "L'AUC nasce per gli edifici plurifamiliari: bastano almeno 2 soggetti con punti di connessione nello stesso edificio." },
+  { icon: 'lucide:hand-coins', t: 'Contributo PNRR 40%', d: "Per impianti fino a 1 MW in comuni sotto i 50.000 abitanti, contributo in conto capitale del 40% sulle risorse PNRR." },
+  { icon: 'lucide:file-check-2', t: 'Gestione completa', d: 'Analisi, dimensionamento, delibera assembleare, pratiche e rapporti con il GSE seguiti dal team DMK2.' },
+];
+
+const faqs = [
+  { q: "Qual è la differenza tra autoconsumo collettivo e comunità energetica?", a: "Si parla di autoconsumo collettivo quando si ha un singolo edificio con diverse utenze (il classico condominio con pannelli sul tetto). Gli impianti possono essere di proprietà di soggetti terzi e usufruire di detrazioni fiscali. La comunità energetica, invece, riunisce tramite contratto un gruppo di privati, enti e PMI in una forma giuridica, che possono trovarsi anche in edifici diversi sottesi alla stessa cabina primaria." },
+  { q: 'Chi può partecipare?', a: "Un cluster di almeno 2 autoconsumatori (come da direttiva RED II) con almeno due punti di connessione alla rete, cui sono collegati un'unità di consumo e un impianto di produzione. I punti di allaccio devono essere ubicati nello stesso edificio o condominio. Sono escluse le imprese la cui attività principale è la vendita di energia (ATECO 35.11.00 e 35.14.00)." },
+  { q: 'Chi è il referente del gruppo?', a: "Può essere uno degli autoconsumatori (con mandato senza rappresentanza), l'amministratore di condominio (se presente, individuato con verbale di assemblea), il rappresentante legale del condominio o dell'edificio, oppure un produttore terzo ESCO certificata UNI 11352." },
+  { q: 'Quali incentivi sono previsti?', a: "Il Decreto CACER (D.M. 414/2023), in vigore dal 24 gennaio 2024, ha stanziato incentivi per 5,7 miliardi (2,2 dal PNRR). Sono riconosciuti: il corrispettivo di valorizzazione ARERA sull'energia autoconsumata e la tariffa premio sull'energia condivisa incentivabile. L'energia immessa in rete può essere valorizzata a mercato o con il Ritiro Dedicato (RID) del GSE." },
+  { q: 'Come si accede al contributo in conto capitale del 40%?', a: "Per i gruppi i cui impianti sono in comuni con meno di 50.000 abitanti è previsto un contributo del 40% del costo. L'impianto deve essere di nuova costruzione o potenziamento, fino a 1 MW, con avvio lavori successivo alla domanda ed entrata in esercizio entro 18 mesi e comunque non oltre il 30 giugno 2026. La richiesta va presentata al GSE, per via telematica, entro il 30 novembre 2025 (salvo esaurimento risorse), tramite il portale SPC." },
+];
+
+const jsonLd = [
+  service({ name: 'Autoconsumo collettivo per condomini', description, serviceType: 'Autoconsumo collettivo (AUC)', url }),
+  faqPage(faqs),
+];
+---
+<BaseLayout title="Autoconsumo Collettivo per Condomini (AUC) | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Condomini & plurifamiliari"
+    title="Fotovoltaico in condominio: autoconsumo collettivo"
+    subtitle="All'interno di un condominio si acquisisce una maggiore opportunità di raccogliere i benefici dell'autoconsumo collettivo, autoproducendo energia rinnovabile con un impianto fotovoltaico condiviso."
+  />
+
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-stagger>
+      {benefici.map((b) => (
+        <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 flex gap-4">
+          <span class="shrink-0 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 h-fit" style="color: var(--color-primary);"><Icon name={b.icon} class="w-5 h-5" /></span>
+          <div>
+            <h2 class="text-lg font-semibold font-display text-white mb-1">{b.t}</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">{b.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Come funziona l'autoconsumo collettivo</h2>
+      <p>Prima di costituire un gruppo per l'autoconsumo collettivo è necessario effettuare un'analisi delle esigenze energetiche del gruppo e valutare il progetto dal punto di vista tecnico ed economico. Per la migliore efficacia, l'impianto fotovoltaico va dimensionato correttamente sulle reali esigenze degli utenti: utilizziamo software di progettazione per simulare rapidamente produttività e costi.</p>
+      <p>L'AUC non si basa sulla rete elettrica centralizzata, ma consente a un insieme di soggetti di consumare l'energia prodotta da loro. I soggetti stipulano un contratto per associarsi allo scopo di produrre, consumare, accumulare o vendere elettricità rinnovabile. Nei condomini, i rapporti possono essere regolati da una delibera assembleare, sottoscritta dai condomini che aderiscono al gruppo.</p>
+
+      <h3>Requisiti dell'impianto per il contributo del 40%</h3>
+      <ul>
+        <li>essere di nuova costruzione o un potenziamento di impianto esistente;</li>
+        <li>avere una potenza non superiore a 1 MW;</li>
+        <li>essere ubicato in comuni con popolazione inferiore a 50.000 abitanti;</li>
+        <li>avere data di avvio lavori successiva alla presentazione della domanda;</li>
+        <li>entrare in esercizio entro 18 mesi dall'ammissione e comunque non oltre il 30 giugno 2026;</li>
+        <li>essere ubicato nell'area sottesa alla medesima cabina primaria della configurazione;</li>
+        <li>essere inserito in una CER o in un Gruppo di autoconsumatori con contratto attivo per la tariffa incentivante.</li>
+      </ul>
+    </Prose>
+  </section>
+
+  <Faq items={faqs} />
+  <ContattiCta />
+</BaseLayout>

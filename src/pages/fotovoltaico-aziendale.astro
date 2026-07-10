@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import LeadForm from '../components/forms/LeadForm.astro';
+import Faq from '../components/sections/Faq.astro';
+import MediaBanner from '../components/ui/MediaBanner.astro';
+import Prose from '../components/ui/Prose.astro';
+import { Icon } from 'astro-icon/components';
+import { service, faqPage } from '../lib/jsonld';
+import aziendaleImg from '../assets/photos/fotovoltaico-industriale.jpeg';
+
+const url = 'https://www.dmk2.it/fotovoltaico-aziendale';
+const description = 'Fotovoltaico aziendale a costo zero con noleggio operativo SENEC: autoproduci energia senza investimento iniziale e riduci la bolletta della tua impresa in Lombardia, Piemonte e Liguria.';
+
+const punti = [
+  { icon: 'lucide:wallet-minimal', t: 'Zero investimento iniziale', d: 'Con il noleggio operativo SENEC non serve capitale: nessun anticipo, nessun leasing.' },
+  { icon: 'lucide:trending-down', t: 'Bolletta più leggera', d: "Autoconsumi l'energia che produci e riduci il prelievo dalla rete già dai primi mesi." },
+  { icon: 'lucide:file-check-2', t: 'Pratiche e incentivi inclusi', d: 'Gestiamo internamente progettazione, connessione e pratiche GSE. Un solo interlocutore.' },
+  { icon: 'lucide:shield-check', t: 'Tecnologia Made in Germany', d: 'Un solo brand per pannelli, inverter e accumulo, con la garanzia di un unico responsabile.' },
+];
+
+const passi = [
+  { n: '01', t: 'Analisi dei consumi', d: 'Studiamo le tue bollette e i profili di prelievo per capire il potenziale di autoconsumo.' },
+  { n: '02', t: 'Progetto su misura', d: "Dimensioniamo l'impianto sulla copertura e sul fabbisogno reale dell'azienda." },
+  { n: '03', t: 'Installazione e collaudo', d: 'Montaggio, connessione e pratiche GSE seguite dal nostro team, senza subappalti.' },
+  { n: '04', t: 'Monitoraggio', d: 'Tieni sotto controllo produzione e autoconsumo e ottimizzi i costi nel tempo.' },
+];
+
+const faqs = [
+  { q: 'Cosa significa "a costo zero"?', a: 'Con la formula di noleggio operativo SENEC non sostieni un investimento iniziale: paghi un canone e utilizzi da subito l\'energia autoprodotta. Le condizioni specifiche vengono definite in fase di offerta.' },
+  { q: 'La mia azienda deve essere energivora?', a: 'No. La soluzione è pensata sia per aziende energivore sia per PMI con consumi diurni significativi. Valutiamo la fattibilità sui tuoi consumi reali.' },
+  { q: 'Chi gestisce le pratiche con il GSE?', a: 'Ce ne occupiamo noi: connessione, pratiche e incentivi sono seguiti internamente dal team DMK2.' },
+  { q: 'Posso integrare un sistema di accumulo?', a: "Sì. L'accumulo aumenta la quota di energia autoconsumata. Valutiamo insieme se e come dimensionarlo in base al profilo dell'azienda." },
+];
+
+const jsonLd = [
+  service({ name: 'Fotovoltaico aziendale a costo zero', description, serviceType: 'Impianto fotovoltaico aziendale', url }),
+  faqPage(faqs),
+];
+---
+<BaseLayout
+  title="Fotovoltaico Aziendale a Costo Zero | DMK2"
+  description={description}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="Per le imprese"
+    title="Fotovoltaico aziendale, senza investire un euro"
+    subtitle="Con il noleggio operativo SENEC autoproduci energia e riduci la bolletta della tua impresa, senza anticipo e senza leasing."
+  />
+
+  <MediaBanner src={aziendaleImg} alt="Grande impianto fotovoltaico su capannone industriale, vista aerea" caption="Fotovoltaico industriale su copertura aziendale" eager />
+
+  <!-- Punti chiave -->
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-stagger>
+      {punti.map((p) => (
+        <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 flex gap-4">
+          <span class="shrink-0 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 h-fit" style="color: var(--color-secondary);"><Icon name={p.icon} class="w-5 h-5" /></span>
+          <div>
+            <h2 class="text-lg font-semibold font-display text-white mb-1">{p.t}</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">{p.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Come funziona -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-semibold font-display tracking-tight text-center mb-12" data-reveal>Come funziona</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-reveal-stagger>
+        {passi.map((s) => (
+          <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+            <div class="text-3xl font-bold font-display mb-3" style="color: var(--color-primary);">{s.n}</div>
+            <h3 class="font-semibold text-white mb-1">{s.t}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCO / noleggio operativo -->
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Fotovoltaico aziendale a costo zero</h2>
+      <p>Con l'elettricità ai prezzi più alti dal 2022, per le aziende energivore e non è oggi possibile installare un impianto fotovoltaico sulle aree disponibili dell'azienda e risparmiare fino al 50% sulla bolletta. Senza nessun costo iniziale, senza finanziamento, senza contratto di locazione bancaria: potrai ridurre le bollette del 50% già dal primo mese.</p>
+      <p>Le aziende possono ospitare un impianto fotovoltaico SENEC sui propri spazi con un <strong>contratto di noleggio operativo</strong>, senza sostenere alcun costo, e beneficiare di energia sostenibile a un prezzo bloccato concordato, fino al 50% più basso dell'attuale. Questa proposta riduce l'impatto ambientale e stabilizza i costi energetici per un periodo compreso tra i 10 e i 20 anni. SENEC offre flessibilità e accessibilità anche alle strutture industriali di media taglia.</p>
+
+      <h3>Meglio farsi aiutare da una ESCO</h3>
+      <p>Le Energy Savings Companies (ESCO) sono specializzate nell'offerta di soluzioni integrate per l'efficienza energetica e la produzione di energia da fonti rinnovabili. Agiscono non solo come consulenti, ma anche come partner operativi e finanziari: possono garantire il ritorno iniziale sull'investimento, gestire progettazione, installazione e manutenzione e garantire risultati tangibili in termini di risparmio e sostenibilità.</p>
+      <p>Grazie alla conoscenza delle normative e dei meccanismi di supporto, le ESCO sono responsabili dell'identificazione e della gestione degli incentivi (compresi quelli dedicati ai CER), accelerando l'implementazione dei progetti. Il loro ruolo è cruciale: guidano la transizione dall'ideazione all'implementazione di iniziative concrete e realmente sostenibili.</p>
+    </Prose>
+  </section>
+
+  <!-- Lead form B2B -->
+  <section class="py-16 px-6">
+    <div class="max-w-2xl mx-auto text-center" data-reveal>
+      <h2 class="text-3xl md:text-5xl font-bold font-display mb-4 tracking-tighter">Richiedi l'analisi <span style="color: var(--color-primary);">gratuita</span> dei consumi</h2>
+      <p class="text-zinc-400 mb-10">Compila i dati della tua azienda: un nostro tecnico ti ricontatta per valutare il potenziale del tuo tetto.</p>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
+        <LeadForm variant="b2b" />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+</BaseLayout>

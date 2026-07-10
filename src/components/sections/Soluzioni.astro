@@ -1,0 +1,61 @@
+---
+import { Icon } from 'astro-icon/components';
+// bare = nascondi l'intestazione interna (usato nelle pagine con PageHeader dedicato)
+interface Props { bare?: boolean; }
+const { bare = false } = Astro.props;
+---
+<!-- SOLUZIONI -->
+<section id="soluzioni" class:list={['px-6 bg-black relative border-t border-white/5', bare ? 'pb-28 pt-4' : 'py-28']}>
+  <div class="max-w-7xl mx-auto">
+    {!bare && (
+      <div class="text-center mb-16" data-reveal>
+        <p class="text-xs font-bold uppercase tracking-widest mb-4" style="color: var(--color-primary);">Per chi lavoriamo</p>
+        <h2 class="text-4xl md:text-5xl font-semibold text-white font-display mb-4">Soluzioni per ogni esigenza</h2>
+        <p class="text-zinc-400">Che tu sia un privato, un'azienda o un condominio, c'è un percorso su misura.</p>
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start" data-reveal-stagger>
+      <div class="hover-lift p-8 border border-zinc-800 bg-black hover:border-zinc-700 transition-all rounded-xl flex flex-col">
+        <h3 class="text-xl font-bold font-display mb-2">Privati</h3>
+        <p class="text-zinc-500 text-sm mb-6 h-10">Per la casa: taglia la bolletta e diventa indipendente.</p>
+        <div class="mb-6 flex items-baseline gap-1"><span class="text-5xl font-bold font-display" style="color: var(--color-primary);">−90%</span><span class="text-zinc-500 text-sm">in bolletta</span></div>
+        <ul class="space-y-4 mb-8 flex-1 text-sm text-zinc-300">
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Fotovoltaico + accumulo</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Pompe di calore e climatizzazione</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Detrazione 50% / Conto termico 3.0</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Chiavi in mano, pratiche GSE incluse</li>
+        </ul>
+        <a href="/azzerabollette" class="w-full py-3 px-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg text-sm font-bold uppercase tracking-wider transition-all text-center">Richiedi preventivo</a>
+      </div>
+
+      <div class="hover-lift-scale relative p-8 border bg-zinc-900/40 rounded-xl flex flex-col md:scale-105 z-10" style="border-color: var(--color-primary); box-shadow: 0 0 30px rgba(14,99,230,0.16);">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full" style="background: var(--color-primary); color: var(--color-ink);">Costo Zero</div>
+        <h3 class="text-xl font-bold font-display mb-2">Aziende</h3>
+        <p class="text-zinc-400 text-sm mb-6 h-10">Energivore e non: autoproduci senza investire.</p>
+        <div class="mb-6 flex items-baseline gap-1"><span class="text-5xl font-bold font-display" style="color: var(--color-primary);">0€</span><span class="text-zinc-500 text-sm">di anticipo</span></div>
+        <ul class="space-y-4 mb-8 flex-1 text-sm text-zinc-300">
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Fotovoltaico aziendale</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Fino a −50% sulla bolletta dal 1° mese</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Noleggio operativo SENEC (ESCO)</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Gestione pratiche e incentivi</li>
+        </ul>
+        <a href="/fotovoltaico-aziendale" class="w-full py-3 px-4 rounded-lg text-sm font-bold uppercase tracking-wider transition-all text-center hover:brightness-95" style="background: var(--color-primary); color: var(--color-ink);">Parla con noi</a>
+      </div>
+
+      <div class="hover-lift p-8 border border-zinc-800 bg-black hover:border-zinc-700 transition-all rounded-xl flex flex-col">
+        <h3 class="text-xl font-bold font-display mb-2">Condomini &amp; CER</h3>
+        <p class="text-zinc-500 text-sm mb-6 h-10">Autoconsumo collettivo e comunità energetiche.</p>
+        <div class="mb-6 flex items-baseline gap-1"><span class="text-5xl font-bold font-display" style="color: var(--color-primary);">40%</span><span class="text-zinc-500 text-sm">contributo PNRR</span></div>
+        <ul class="space-y-4 mb-8 flex-1 text-sm text-zinc-300">
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Autoconsumo collettivo (AUC)</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Comunità energetiche (CER)</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Contributo PNRR (comuni &lt; 50.000 ab.)</li>
+          <li class="flex items-center gap-3"><Icon name="lucide:check" style="color: var(--color-primary);" /> Gestione GSE e costituzione</li>
+        </ul>
+        <a href="/autoconsumo-collettivo" class="w-full py-3 px-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg text-sm font-bold uppercase tracking-wider transition-all text-center">Scopri di più</a>
+      </div>
+    </div>
+    <p class="text-center text-xs text-zinc-600 mt-8">Incentivi soggetti a requisiti e normativa vigente. La valutazione di fattibilità è redatta dai nostri tecnici.</p>
+  </div>
+</section>

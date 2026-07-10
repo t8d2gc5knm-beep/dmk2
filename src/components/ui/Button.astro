@@ -1,0 +1,15 @@
+---
+interface Props { href?: string; variant?: 'shiny' | 'solid' | 'ghost'; class?: string; }
+const { href = '#', variant = 'solid', class: cls = '' } = Astro.props;
+---
+{variant === 'shiny' && (
+  <a href={href} class:list={['shiny-cta group', cls]}>
+    <span class="relative z-10 flex items-center gap-2 text-white font-medium"><slot /></span>
+  </a>
+)}
+{variant === 'solid' && (
+  <a href={href} class:list={['inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold transition hover:brightness-95', cls]} style="background: var(--color-primary); color: var(--color-ink);"><slot /></a>
+)}
+{variant === 'ghost' && (
+  <a href={href} class:list={['inline-flex items-center gap-2 rounded-full px-8 py-4 bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium hover:text-white hover:bg-zinc-800 transition', cls]}><slot /></a>
+)}

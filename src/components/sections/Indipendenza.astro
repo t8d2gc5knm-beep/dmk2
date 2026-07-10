@@ -1,0 +1,43 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '../ui/Button.astro';
+// Contenuto reale migrato dalla home del vecchio sito (SENEC + cessione in rete).
+---
+<section class="py-28 px-6 border-t border-white/5 section-tint">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div data-reveal>
+      <p class="text-xs font-bold uppercase tracking-widest mb-4" style="color: var(--color-primary);">Indipendenza energetica</p>
+      <h2 class="text-4xl md:text-5xl font-semibold text-white tracking-tight font-display mb-6">Ti proteggi dai rincari e ti rendi indipendente</h2>
+      <p class="text-lg text-zinc-400 leading-relaxed mb-4">
+        Installare un impianto fotovoltaico SENEC ti garantisce l'indipendenza energetica necessaria per proteggerti dagli aumenti continui dei prezzi dell'energia. Produci la tua energia pulita e riduci al minimo la dipendenza dalle forniture tradizionali.
+      </p>
+      <p class="text-zinc-400 leading-relaxed mb-8">
+        L'impianto fotovoltaico SENEC convoglia l'energia solare in batterie di accumulo, consentendoti di utilizzarla anche durante la notte o in caso di black-out. E l'energia che produci e non consumi, la cedi in rete e recuperi altri soldi.
+      </p>
+      <Button href="/azzerabollette" variant="solid">Scopri il fotovoltaico con accumulo <Icon name="lucide:arrow-right" class="w-4 h-4" /></Button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" data-reveal-stagger>
+      <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+        <span class="inline-flex p-2.5 rounded-lg bg-white/5 border border-white/10 mb-4" style="color: var(--color-primary);"><Icon name="lucide:battery-charging" class="w-5 h-5" /></span>
+        <h3 class="font-semibold text-white mb-1">Accumulo SENEC</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Usi di sera l'energia prodotta di giorno, anche in caso di black-out.</p>
+      </div>
+      <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+        <span class="inline-flex p-2.5 rounded-lg bg-white/5 border border-white/10 mb-4" style="color: var(--color-eco);"><Icon name="lucide:banknote" class="w-5 h-5" /></span>
+        <h3 class="font-semibold text-white mb-1">Cessione in rete</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">L'energia che non consumi la immetti in rete e generi un reddito aggiuntivo.</p>
+      </div>
+      <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+        <span class="inline-flex p-2.5 rounded-lg bg-white/5 border border-white/10 mb-4" style="color: var(--color-primary);"><Icon name="lucide:trending-down" class="w-5 h-5" /></span>
+        <h3 class="font-semibold text-white mb-1">Risparmio 75–90%</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Riduzione dei consumi delle utenze dal 75% al 90% con l'impianto DMK2.</p>
+      </div>
+      <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6">
+        <span class="inline-flex p-2.5 rounded-lg bg-white/5 border border-white/10 mb-4" style="color: var(--color-eco);"><Icon name="lucide:leaf" class="w-5 h-5" /></span>
+        <h3 class="font-semibold text-white mb-1">Energia pulita</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Contribuisci alla riduzione delle emissioni e a un futuro più sostenibile.</p>
+      </div>
+    </div>
+  </div>
+</section>

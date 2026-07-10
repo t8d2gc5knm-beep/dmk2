@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import StatBand from '../components/sections/StatBand.astro';
+import BentoImpianti from '../components/sections/BentoImpianti.astro';
+import ChiaviInMano from '../components/sections/ChiaviInMano.astro';
+import Indipendenza from '../components/sections/Indipendenza.astro';
+import Manifesto from '../components/sections/Manifesto.astro';
+import Soluzioni from '../components/sections/Soluzioni.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'DMK2',
+    url: 'https://www.dmk2.it',
+  },
+];
+---
+<BaseLayout
+  title="DMK2 — Fotovoltaico, Pompe di Calore e Climatizzazione | Lombardia · Piemonte · Liguria"
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <StatBand />
+  <BentoImpianti />
+  <ChiaviInMano />
+  <Indipendenza />
+  <Manifesto />
+  <Soluzioni />
+  <ContattiCta />
+</BaseLayout>

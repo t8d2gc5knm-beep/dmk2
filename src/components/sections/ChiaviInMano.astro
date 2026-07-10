@@ -1,0 +1,49 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+// Foto reali del cliente (archivio del vecchio sito). Compaiono in hover.
+import imgProgettazione from '../../assets/photos/tecnico-pannelli.jpeg';
+import imgInstallazione from '../../assets/photos/installazione-pannello.jpeg';
+import imgMonitoraggio from '../../assets/photos/impianto-aereo.jpeg';
+import imgAllaccio from '../../assets/photos/tecnico-lavoro.jpeg';
+import imgPratiche from '../../assets/photos/pratiche-documenti.jpeg';
+import imgCertificato from '../../assets/photos/fotovoltaico-industriale.jpeg';
+
+// Contenuto reale migrato dalla home del vecchio sito ("I tecnici DMK2 srl si occupano di tutto").
+const fasi = [
+  { icon: 'lucide:pencil-ruler', t: 'Progettazione', d: 'Sopralluogo e dimensionamento dell’impianto sulle tue reali esigenze di consumo.', img: imgProgettazione, alt: 'Tecnico DMK2 durante il sopralluogo di progettazione' },
+  { icon: 'lucide:panels-top-left', t: 'Installazione e cablaggio', d: 'Posa dei pannelli e cablaggio: ogni componente posizionato e connesso correttamente.', img: imgInstallazione, alt: 'Installazione dei pannelli fotovoltaici in cantiere' },
+  { icon: 'lucide:monitor-dot', t: 'Configurazione e monitoraggio', d: 'Sistema di monitoraggio da remoto per controllare il rendimento dell’impianto in ogni momento.', img: imgMonitoraggio, alt: 'Sistema di accumulo SENEC con monitoraggio' },
+  { icon: 'lucide:plug-zap', t: 'Allaccio alla rete', d: 'Richiesta di connessione, pratiche burocratiche e verifica di conformità alle normative vigenti.', img: imgAllaccio, alt: 'Quadro elettrico durante l’allaccio alla rete' },
+  { icon: 'lucide:file-badge', t: 'Pratiche GSE e incentivi', d: 'Gestiamo la richiesta e l’ottenimento delle agevolazioni previste dal GSE.', img: imgPratiche, alt: 'Impianto fotovoltaico completato su tetto residenziale' },
+  { icon: 'lucide:badge-check', t: 'Certificato di conformità', d: 'Rilasciamo il certificato che attesta installazione e configurazione a norma di qualità e sicurezza.', img: imgCertificato, alt: 'Grande impianto fotovoltaico su copertura industriale' },
+];
+---
+<section class="py-28 px-6 border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14 text-center max-w-3xl mx-auto" data-reveal>
+      <p class="text-xs font-bold uppercase tracking-widest mb-4" style="color: var(--color-primary);">Servizio chiavi in mano</p>
+      <h2 class="text-4xl md:text-5xl font-semibold text-white tracking-tight font-display mb-6">I tecnici DMK2 si occupano di tutto</h2>
+      <p class="text-lg text-zinc-400 font-light">Un servizio completo dalla A alla Z: dalla progettazione alle pratiche GSE, fino al certificato di conformità. Con il nostro servizio chiavi in mano il tuo impianto è efficiente e affidabile nel tempo.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-reveal-stagger>
+      {fasi.map((f, i) => (
+        <div class="hover-lift group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] p-6 min-h-[220px]">
+          <!-- Foto in hover -->
+          <Image src={f.img} alt={f.alt} widths={[400, 700]} sizes="(min-width: 1024px) 33vw, 100vw" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 group-hover:opacity-45 group-hover:scale-100 transition-all duration-500" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/55 opacity-90 group-hover:opacity-80 transition-opacity pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="inline-flex p-2.5 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm" style="color: var(--color-primary);"><Icon name={f.icon} class="w-5 h-5" /></span>
+              <span class="text-xs font-mono text-zinc-500">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3 class="text-lg font-semibold font-display text-white mb-1">{f.t}</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">{f.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

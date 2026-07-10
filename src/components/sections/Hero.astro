@@ -1,0 +1,64 @@
+---
+import Button from '../ui/Button.astro';
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import heroImg from '../../assets/photos/tetto-fotovoltaico.jpeg';
+---
+<!-- HERO -->
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-20 px-6 overflow-hidden">
+  <!-- Sfondo fotografico -->
+  <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <Image src={heroImg} alt="" widths={[800, 1280, 1920]} sizes="100vw" class="w-full h-full object-cover opacity-60" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 40%, transparent 0%, rgba(0,0,0,0.55) 82%);"></div>
+  </div>
+
+  <div class="relative z-10 text-center max-w-5xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8 animate-fade-up" style="animation-delay:.1s;">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background: var(--color-primary);"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2" style="background: var(--color-primary);"></span>
+      </span>
+      <span class="text-xs font-medium tracking-wide font-display" style="color: var(--color-primary-hi);">SENEC Alliance Partner — Made in Germany</span>
+    </div>
+
+    <h1 class="text-5xl md:text-8xl font-semibold tracking-tighter font-display leading-[1.05] mb-8 animate-fade-up" style="animation-delay:.2s;">
+      <span class="block text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/40">Impianti che ti rendono</span>
+      <span class="block text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/40">
+        davvero <span class="inline-block relative" style="color: var(--color-primary);">indipendente
+          <svg class="absolute w-full h-3 -bottom-2 left-0 opacity-70" style="color: var(--color-primary);" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </span>
+      </span>
+    </h1>
+
+    <p class="text-lg md:text-2xl text-zinc-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up" style="animation-delay:.3s;">
+      Fotovoltaico, pompe di calore e climatizzazione ad alta efficienza in Lombardia, Piemonte e Liguria. Progettati e installati da noi. Mai in subappalto, mai prodotti cinesi.
+    </p>
+
+    <div class="flex flex-col md:flex-row items-center justify-center gap-6 animate-fade-up" style="animation-delay:.4s;">
+      <Button href="/contatti" variant="shiny">Richiedi preventivo gratis <Icon name="lucide:arrow-right" /></Button>
+    </div>
+  </div>
+
+  <!-- Strip partner (marquee) -->
+  <div class="relative z-10 w-full mt-32 md:mt-44 border-y border-white/10 bg-black/40 backdrop-blur-sm py-4">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-6 md:gap-12">
+      <p class="text-sm font-bold tracking-widest text-zinc-500 uppercase shrink-0">Lavoriamo solo con il meglio:</p>
+      <div class="marquee-wrap marquee-mask overflow-hidden w-full">
+        <div class="marquee-track items-center gap-10 md:gap-14 font-display font-semibold text-zinc-300 pr-10 md:pr-14">
+          <span>SENEC</span><span aria-hidden="true">·</span>
+          <span>Viessmann</span><span aria-hidden="true">·</span>
+          <span>Megasol</span><span aria-hidden="true">·</span>
+          <span>GSE</span><span aria-hidden="true">·</span>
+          <span>Made in Germany</span><span aria-hidden="true">·</span>
+          <!-- duplicato per loop continuo -->
+          <span aria-hidden="true">SENEC</span><span aria-hidden="true">·</span>
+          <span aria-hidden="true">Viessmann</span><span aria-hidden="true">·</span>
+          <span aria-hidden="true">Megasol</span><span aria-hidden="true">·</span>
+          <span aria-hidden="true">GSE</span><span aria-hidden="true">·</span>
+          <span aria-hidden="true">Made in Germany</span><span aria-hidden="true">·</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

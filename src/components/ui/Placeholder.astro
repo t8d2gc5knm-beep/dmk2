@@ -1,0 +1,24 @@
+---
+// Blocco segnaposto per pagine in attesa di contenuti dal cliente.
+// Nessun testo inventato: solo marcatori {{TODO}} da compilare.
+interface Props { note?: string; }
+const { note = 'Contenuti da fornire dal cliente.' } = Astro.props;
+---
+<section class="py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-8 md:p-12">
+      <p class="text-xs font-mono uppercase tracking-widest mb-6" style="color: var(--color-primary);">Segnaposto — {'{{'}TODO{'}}'}</p>
+      <p class="text-zinc-400 leading-relaxed mb-6">{note}</p>
+      <ul class="space-y-3 text-zinc-500 text-sm">
+        <li class="font-mono">{'{{'}TODO: titolo H2 di sezione{'}}'}</li>
+        <li class="font-mono">{'{{'}TODO: paragrafo introduttivo{'}}'}</li>
+        <li class="font-mono">{'{{'}TODO: elenco benefici / caratteristiche{'}}'}</li>
+        <li class="font-mono">{'{{'}TODO: immagini e asset{'}}'}</li>
+        <li class="font-mono">{'{{'}TODO: CTA e testo di contatto{'}}'}</li>
+      </ul>
+      <div class="mt-8">
+        <a href="/#contatti" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition hover:brightness-95" style="background: var(--color-primary); color: var(--color-ink);">Richiedi preventivo</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,189 @@
+---
+// Configuratore multi-step per pompe di calore.
+// Raccoglie i requisiti dell'impianto per preparare un preventivo su misura.
+// NON calcola prezzi o potenze: nessun dato inventato, solo qualificazione lead.
+// TODO: sostituire con l'endpoint Formspree reale.
+const FORMSPREE = 'https://formspree.io/f/xxxxxxxx';
+
+const steps = [
+  {
+    key: 'intervento',
+    legend: 'Che tipo di intervento ti serve?',
+    options: [
+      { value: 'nuova', label: 'Nuova installazione', icon: 'lucide:sparkles' },
+      { value: 'sostituzione', label: 'Sostituzione caldaia', icon: 'lucide:refresh-ccw' },
+      { value: 'ibrido', label: 'Sistema ibrido', icon: 'lucide:git-merge' },
+    ],
+  },
+  {
+    key: 'abitazione',
+    legend: "Che tipo di abitazione è?",
+    options: [
+      { value: 'appartamento', label: 'Appartamento', icon: 'lucide:building' },
+      { value: 'villetta', label: 'Villetta singola', icon: 'lucide:home' },
+      { value: 'bifamiliare', label: 'Bi/Plurifamiliare', icon: 'lucide:building-2' },
+    ],
+  },
+  {
+    key: 'superficie',
+    legend: 'Quanti metri quadri riscaldati?',
+    options: [
+      { value: 'fino-80', label: 'Fino a 80 m²', icon: 'lucide:scaling' },
+      { value: '80-120', label: '80 – 120 m²', icon: 'lucide:scaling' },
+      { value: '120-200', label: '120 – 200 m²', icon: 'lucide:scaling' },
+      { value: 'oltre-200', label: 'Oltre 200 m²', icon: 'lucide:scaling' },
+    ],
+  },
+  {
+    key: 'emissione',
+    legend: 'Come diffondi il calore oggi?',
+    options: [
+      { value: 'radiatori', label: 'Radiatori', icon: 'lucide:heater' },
+      { value: 'ventilconvettori', label: 'Ventilconvettori', icon: 'lucide:fan' },
+      { value: 'pavimento', label: 'Pavimento radiante', icon: 'lucide:grid-3x3' },
+      { value: 'non-so', label: 'Non lo so', icon: 'lucide:help-circle' },
+    ],
+  },
+];
+import { Icon } from 'astro-icon/components';
+---
+<div
+  id="config-pdc"
+  class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-10"
+  data-steps={steps.length + 1}
+>
+  <!-- Progress -->
+  <div class="mb-8">
+    <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+      <span>Configuratore</span>
+      <span><span data-current>1</span> / {steps.length + 1}</span>
+    </div>
+    <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+      <div data-bar class="h-full rounded-full transition-[width] duration-300" style={`width:${100 / (steps.length + 1)}%; background: var(--color-primary);`}></div>
+    </div>
+  </div>
+
+  <form action={FORMSPREE} method="POST" novalidate>
+    {steps.map((step, i) => (
+      <fieldset class="config-step" data-step={i} hidden={i !== 0}>
+        <legend class="text-2xl md:text-3xl font-semibold font-display mb-6">{step.legend}</legend>
+        <input type="hidden" name={step.key} data-answer={step.key} />
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {step.options.map((opt) => (
+            <button
+              type="button"
+              class="config-option group flex flex-col items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-white/30 focus-visible:border-[color:var(--color-primary)] aria-pressed:border-[color:var(--color-primary)] aria-pressed:bg-[color:var(--color-primary)]/10"
+              data-value={opt.value}
+              aria-pressed="false"
+            >
+              <span class="inline-flex p-2 rounded-lg bg-white/5 border border-white/10" style="color: var(--color-primary);"><Icon name={opt.icon} class="w-5 h-5" /></span>
+              <span class="text-sm font-medium text-white">{opt.label}</span>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+
+    <!-- Ultimo step: contatti -->
+    <fieldset class="config-step" data-step={steps.length} hidden>
+      <legend class="text-2xl md:text-3xl font-semibold font-display mb-2">Ci siamo quasi</legend>
+      <p class="text-zinc-400 mb-6 text-sm">Lasciaci i tuoi contatti: un termotecnico DMK2 ti richiama con una proposta su misura. Nessun costo, nessun impegno.</p>
+      <div class="space-y-4 text-left">
+        <div>
+          <label for="c-nome" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Nome</label>
+          <input id="c-nome" name="nome" type="text" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="c-tel" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Telefono</label>
+            <input id="c-tel" name="telefono" type="tel" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="c-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Email</label>
+            <input id="c-email" name="email" type="email" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none" />
+          </div>
+        </div>
+        <div data-summary class="rounded-lg border border-white/10 bg-black/40 p-4 text-sm text-zinc-400"></div>
+        <label class="flex items-start gap-2 text-xs text-zinc-500">
+          <input type="checkbox" name="consenso" required class="mt-0.5" />
+          <span>Acconsento al trattamento dei dati personali per essere ricontattato. <a href="/privacy" class="underline" style="color: var(--color-primary);">Informativa privacy</a></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Controlli -->
+    <div class="mt-8 flex items-center justify-between gap-4">
+      <button type="button" data-prev class="inline-flex items-center gap-2 rounded-full px-6 py-3 bg-zinc-900 border border-zinc-800 text-zinc-300 text-sm font-medium hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+        <Icon name="lucide:arrow-left" class="w-4 h-4" /> Indietro
+      </button>
+      <button type="button" data-next class="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-bold transition hover:brightness-95 disabled:opacity-40 disabled:cursor-not-allowed" style="background: var(--color-primary); color: var(--color-ink);">
+        Avanti <Icon name="lucide:arrow-right" class="w-4 h-4" />
+      </button>
+      <button type="submit" data-submit class="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-bold transition hover:brightness-95" style="background: var(--color-primary); color: var(--color-ink); display: none;">
+        Invia richiesta <Icon name="lucide:send" class="w-4 h-4" />
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const root = document.getElementById('config-pdc');
+  if (root) {
+    const total = Number(root.dataset.steps);
+    const stepsEls = Array.from(root.querySelectorAll<HTMLElement>('.config-step'));
+    const bar = root.querySelector<HTMLElement>('[data-bar]');
+    const current = root.querySelector<HTMLElement>('[data-current]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-next]');
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit]');
+    const summary = root.querySelector<HTMLElement>('[data-summary]');
+    let idx = 0;
+
+    const labels: Record<string, string> = {};
+
+    function render() {
+      stepsEls.forEach((el, i) => { el.hidden = i !== idx; });
+      if (bar) bar.style.width = `${(100 / total) * (idx + 1)}%`;
+      if (current) current.textContent = String(idx + 1);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      const last = idx === total - 1;
+      if (nextBtn) nextBtn.style.display = last ? 'none' : '';
+      if (submitBtn) submitBtn.style.display = last ? '' : 'none';
+      if (last && summary) {
+        const rows = Object.entries(labels).map(([k, v]) => `<div class="flex justify-between gap-4"><span class="text-zinc-500 capitalize">${k}</span><span class="text-white">${v}</span></div>`).join('');
+        summary.innerHTML = rows || '<span class="text-zinc-500">Nessuna selezione registrata.</span>';
+      }
+      const focusable = stepsEls[idx].querySelector<HTMLElement>('button, input');
+      focusable?.focus();
+    }
+
+    // Selezione opzione per step
+    stepsEls.forEach((stepEl) => {
+      const hidden = stepEl.querySelector<HTMLInputElement>('input[data-answer]');
+      const options = stepEl.querySelectorAll<HTMLButtonElement>('.config-option');
+      options.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          options.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          if (hidden) {
+            hidden.value = btn.dataset.value || '';
+            labels[hidden.name] = btn.textContent?.trim() || '';
+          }
+        });
+      });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      const hidden = stepsEls[idx].querySelector<HTMLInputElement>('input[data-answer]');
+      if (hidden && !hidden.value) {
+        stepsEls[idx].querySelector('.config-option')?.classList.add('animate-fade-up');
+        stepsEls[idx].querySelector('.config-option')?.setAttribute('style', 'outline:2px solid var(--color-primary);outline-offset:2px;');
+        return;
+      }
+      if (idx < total - 1) { idx++; render(); }
+    });
+    prevBtn?.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+
+    render();
+  }
+</script>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+.env
+
+# Archivio media originali del vecchio sito (159MB) + crawler/script:
+# solo riferimento locale, non serve all'host. Resta sul tuo disco.
+media-dump/

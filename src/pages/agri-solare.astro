@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Prose from '../components/ui/Prose.astro';
+import ContattiCta from '../components/sections/ContattiCta.astro';
+import { Icon } from 'astro-icon/components';
+import { service } from '../lib/jsonld';
+
+const url = 'https://www.dmk2.it/agri-solare';
+const description = 'Bando Agrivoltaico e fotovoltaico agri-solare: contributo a fondo perduto per impianti sulle coperture di stalle, fienili, magazzini e capannoni agricoli, con circa 789 milioni di euro di risorse PNRR.';
+
+const finanzia = [
+  { icon: 'lucide:panels-top-left', t: 'Impianti fotovoltaici', d: 'Sulle coperture di edifici agricoli, zootecnici e agroindustriali esistenti, dimensionati sui fabbisogni aziendali e orientati all\'autoconsumo.' },
+  { icon: 'lucide:battery-charging', t: 'Sistemi di accumulo', d: 'Per aumentare l\'autonomia energetica e l\'efficienza dell\'impianto.' },
+  { icon: 'lucide:plug-zap', t: 'Ricarica veicoli elettrici', d: 'Infrastrutture di ricarica a servizio delle attività produttive.' },
+  { icon: 'lucide:hammer', t: 'Riqualificazione', d: 'Interventi complementari: rimozione dell\'amianto, isolamento termico delle coperture e sistemi di aerazione.' },
+];
+
+const jsonLd = [service({ name: 'Agri-solare e Bando Agrivoltaico', description, serviceType: 'Fotovoltaico agricolo', url })];
+---
+<BaseLayout title="Agri-solare — Bando Agrivoltaico e fotovoltaico agricolo | DMK2" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Settore agricolo"
+    title="Agri-solare"
+    subtitle="Un aiuto importante per il settore produttivo agricolo: il Bando Agrivoltaico sostiene la transizione energetica di aziende agricole e agroindustriali, valorizzando le coperture esistenti senza consumo di nuovo suolo."
+  />
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>2026, Fotovoltaico Agri-solare</h2>
+      <p>La produzione agroalimentare è energivora e, con i costi attuali dell'energia, le conseguenze potrebbero compromettere seriamente il settore agricolo. Il bando nasce come strumento di politica pubblica per sostenere in modo strutturale la transizione energetica del settore agricolo e agroindustriale, rendendo continuativa l'esperienza del Parco Agrisolare previsto dal PNRR.</p>
+      <p>Il fulcro della misura è l'utilizzo delle coperture di edifici come <strong>stalle, fienili, magazzini, capannoni e strutture agroindustriali</strong> per l'installazione di impianti fotovoltaici, trasformando superfici spesso sottoutilizzate in asset energetici strategici. L'autoproduzione energetica riduce l'esposizione alle fluttuazioni del mercato elettrico, migliora la prevedibilità dei costi e rafforza la resilienza aziendale.</p>
+    </Prose>
+  </section>
+
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-semibold font-display text-center text-white mb-3" data-reveal>Cosa finanzia il bando</h2>
+      <p class="text-center text-zinc-400 mb-10 max-w-2xl mx-auto" data-reveal>Una dotazione complessiva di circa <strong class="text-white">789 milioni di euro</strong>, finanziata con le risorse del PNRR, per progetti che uniscono produzione di energia rinnovabile, riduzione dei costi e miglioramento del patrimonio edilizio.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-stagger>
+        {finanzia.map((f) => (
+          <div class="hover-lift rounded-xl border border-white/10 bg-white/[0.02] p-6 flex gap-4">
+            <span class="shrink-0 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 h-fit" style="color: var(--color-eco);"><Icon name={f.icon} class="w-5 h-5" /></span>
+            <div>
+              <h3 class="text-lg font-semibold font-display text-white mb-1">{f.t}</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">{f.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 px-6">
+    <Prose>
+      <h2>Chi può accedere</h2>
+      <p>L'accesso è previsto per una platea ampia di soggetti della filiera agricola e agroindustriale: imprenditori agricoli (individuali o societari), imprese agroindustriali, cooperative agricole e loro consorzi, reti d'impresa e ATI/RTI, comunità energetiche rinnovabili (ove previste). La gestione operativa è affidata al GSE, che definisce con appositi avvisi modalità di presentazione, criteri di ammissibilità e procedure di valutazione.</p>
+      <p>Il nostro studio tecnico fornisce un servizio chiavi in mano: analisi dei consumi, dimensionamento del progetto sui reali fabbisogni, presentazione della domanda e realizzazione degli interventi nelle tempistiche previste.</p>
+
+      <h3>Sei proprietario di un terreno agricolo oltre 8 ettari?</h3>
+      <p>Oggi puoi cedere il diritto di superficie per una durata di 25/30 anni, ricavando dai <strong>2.000 ai 4.000 euro all'anno per ettaro</strong> e ottenendo anche benefici dal punto di vista del rendimento delle colture. Se sei interessato, contattaci.</p>
+    </Prose>
+  </section>
+
+  <ContattiCta />
+</BaseLayout>
